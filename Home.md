@@ -1,4 +1,4 @@
-![LDBC Logo](ldbc_logo.png) 
+![Logo](https://github.com/alexaverbuch/ldbc_driver/blob/master/ldbc_logo.png)
 
 # LDBC Driver
 
