@@ -1,6 +1,3 @@
-### Introduction
-The driver is a load testing tool, it generates a [workload](#workload), executes that workload against a database, measures performance, (optionally) validates database correctness, then reports the benchmark results upon completion.
-
 ### Workload
 When the driver runs it generates a workload: a stream of _operations_ (`Operation` instances) to be executed against some system.
 The contents of that operation stream is defined by a workload definition, which can be created by extending the `Workload` class.
