@@ -164,3 +164,6 @@ Internally, `Db` maintains a mapping from `Operation` types to `OperationHandler
 `onCleanup()` is called after the benchmark has completed. Any resources that need to be released should be released here.
 
 ##### DbConnectionState
+As previously stated, any state that needs to be shared between `OperationHandler` instances should be encapsulated in a subclass of `DbConnectionState`.
+In this example we create a makeshift database connection client and store this within `BasicDbConnectionState`.
+This client is then accessible via `getConnectionState()`. Though our example client does absolutely nothing, it is recommended that the pattern used to retrieve it is followed.
