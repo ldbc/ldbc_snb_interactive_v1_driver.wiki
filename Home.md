@@ -5,12 +5,11 @@ The driver is a load testing tool, it generates a workload, executes that worklo
 To learn more about the driver, refer to the following sections:
 
 #### Basics
-* [Core Concepts](Core Concepts)
-* [Implementing a Database Connector](Implementing a Database Connector)
-* [Running a Benchmark](Running a Benchmark)
+* [Core Concepts](Core concepts)
+* [Implementing a Database Connector](Implementing a database connector for an existing workload)
+* [Running a Benchmark](Running a benchmark)
 
 #### Advanced
-* [Implementing a Workload](Implementing a Workload)
+* [Implementing a Workload](Defining a new workload)
 
 #### Trouble Shooting
-* [Core Concepts](Core Concepts)
