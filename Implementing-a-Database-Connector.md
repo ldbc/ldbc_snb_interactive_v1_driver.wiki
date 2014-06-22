@@ -51,7 +51,8 @@ These class definitions tell us two things about these operations: (1) their par
 For example, from `ReadOperation extends Operation<Integer>` we know the expected result type is `Integer`, and from the getters we know the parameters are `String table`, `String key`, and `List<String> fields`.
 
 #### Database Connector
-Words
+To implement a database connector for this workload we will need to extend all three classes: `Db`, `OperationHandler`, and `DbConnectionState`.
+We'll explain each of these shortly, in more or less detail, but first please refer to the complete code for this fictional database connector, below.
 
 ```java
 public class BasicDb extends Db {
@@ -132,3 +133,5 @@ public class BasicDb extends Db {
     }
 }
 ```
+
+more words
