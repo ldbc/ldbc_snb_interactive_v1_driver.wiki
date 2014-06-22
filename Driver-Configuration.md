@@ -1,4 +1,4 @@
-The below example, driver configuration file contains all configuration parameters, their default values, and a brief explanation of what their purpose.
+The below example, driver configuration file contains all configuration parameters, their default values, and a brief explanation of what their purpose. This file is generated during compilation of the driver, and can be found in the top level of the `workloads/` directory.
 
 ```properties
 # -------------------------------------
