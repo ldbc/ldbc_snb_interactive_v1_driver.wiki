@@ -8,19 +8,12 @@ Please refer to the following list for descriptions of all other parameters:
 * `resultfile`: Path to where the benchmark results will be written
 * `timeunit`: The time unit performance metrics will be measured and reported in
 * `toleratedexecutiondelay`: As mentioned in [Core concepts](Core Concepts), every `Operation` instance has a scheduled start time, the time at which the driver will schedule its corresponding `OperationHandler` instance for execution. However, if the driver is not able to schedule an `Operation` within some duration after the scheduled start time it will terminate the benchmark run. This duration is specified by `toleratedexecutiondelay`, in milliseconds
-* validatedatabase=false
-* validateworkload=false
-* workloadstatistics=false
-* spinnerwaitduration=10
-
-# fully qualified class name of the Workload (class) implementation to execute
-# e.g. com.ldbc.driver.workloads.ldbc.snb.interactive.LdbcSnbInteractiveWorkload
-# workload=
-# number of operations to generate during benchmark execution
-# operationcount=
-# fully qualified class name of the Db (class) implementation to execute
-# e.g. com.ldbc.driver.workloads.ldbc.snb.interactive.db.NothingDb
-# database=
+* `validatedatabase`: If `true` the driver will execute a series of tests against the provided `Db` implementation, to verify that the implementation is correct. Useful when developing a database connector.
+* `validateworkload`: If `true` the driver will execute a series of tests against the provided `Workload` implementation, to verify that is fulfills all requirements.
+* `workloadstatistics`: If `true` the driver will calculate things like operation mix, operation count, target throughput, the time intervals between `Operation` instances of different types, and more. It will then print those statistics to the console. Generally useful for gaining a better understanding of the behavior of a given `Workload` implementation, and especially useful when developing your own `Workload` implementation.
+* `operationcount`: Specifies the number of operations to generate during benchmark execution
+* `workload`: Specifies the `Workload` implementation to use. The value of this parameter should be the fully qualified class name of the `Workload` subclass, e.g., `com.ldbc.driver.workloads.ldbc.snb.interactive.LdbcSnbInteractiveWorkload`
+* `database`: Specifies the `Db` implementation to use. Fully qualified class name of the 'Db' subclass, e.g., `com.ldbc.driver.workloads.ldbc.snb.interactive.db.NothingDb`
 
 ```properties
 # -------------------------------------
