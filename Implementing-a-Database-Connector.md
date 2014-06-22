@@ -1,4 +1,8 @@
-Consider a fictional workload the generates a stream of operations containing only two different operation types: `ReadOperation` and `UpdateOperation`. The definitions for these two operations would look as follows:
+Imagine we are implementing a database connector for some fictional workload. 
+We will begin with a brief summary of the workload, then move on to how a database connector would be implemented for that workload.
+
+#### Workload
+Consider a fictional workload the generates a stream of operations containing only two different operation types: `ReadOperation` and `UpdateOperation`.
 
 ```java
 public class ReadOperation extends Operation<Map<String, ByteIterator>> {
@@ -42,6 +46,6 @@ public class UpdateOperation extends Operation<Object> {
     }
 }
 ```
-A quick look at these classes tells us two things: (1) the parameters they contain (2) the result type they expect. From the generic type parameter we can see the expected result type, and the getter methods tell us what parameters the operation contains. 
+These class definitions tell us two things about these operations: (1) their parameters (2) their expected result types. The generic type parameter tells us the expected result type, and the getter methods tell us what parameters the operations contain.
 
 For example, from `ReadOperation extends Operation<Map<String, ByteIterator>>` we know the expected result type is `Map<String, ByteIterator>`, and from the getters we know the parameters are `String table`, `String key`, and `List<String> fields`.
