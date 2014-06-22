@@ -151,5 +151,16 @@ Finally, `ReadOperationHandler` returns the result, which is an `Integer` (remem
 Note, `resultCode` is an optional parameter. Its sole purpose to be used as a debugging aid. See the [Running a benchmark](Running a Benchmark) section for more details.            
 
 ##### Db
+When extending `Db` three methods must be implemented: `onInit(Map<String, String> properties)`, `onCleanup()`, and `DbConnectionState getConnectionState()`.
+
+We'll leave `getConnectionState()` for now, as it's covered in the next section.
+
+`onInit()` is called before the benchmark is run and has three purposes.
+First, it is how configuration parameters are passed into `Db` implementations (see [Driver configuration](Driver Configuration) section for more details).
+Second, any initializations (e.g., of a connection pool) should be done here.
+Third, all `OperationHandler` implementations must be registered here using `registerOperationHandler()` method, e.g., `registerOperationHandler(ReadOperation.class, ReadOperationHandler.class)`.
+Internally, `Db` maintains a mapping from `Operation` types to `OperationHandler` types and uses this to instantiate the correct `OperationHandler` instances at runtime, when the driver requests them.
+
+`onCleanup()` is called after the benchmark has completed. Any resources that need to be released should be released here.
 
 ##### DbConnectionState
