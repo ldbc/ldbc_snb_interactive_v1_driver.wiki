@@ -1,5 +1,1 @@
-**TODO**
-
-Implement
-
-Validate
+Consider a fictional workload the generates a stream of operations containing only two different operation types: `ReadOperation` and `UpdateOperation`
