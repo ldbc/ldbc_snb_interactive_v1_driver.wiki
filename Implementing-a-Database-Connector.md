@@ -51,8 +51,8 @@ These class definitions tell us two things about these operations: (1) their par
 For example, from `ReadOperation extends Operation<Integer>` we know the expected result type is `Integer`, and from the getters we know the parameters are `String table`, `String key`, and `List<String> fields`.
 
 #### Database Connector
-To implement a database connector for this workload we will need to extend all three classes: `Db`, `OperationHandler`, and `DbConnectionState`.
-We'll explain each of these shortly, in more or less detail, but first please refer to the complete code for this fictional database connector, below.
+To implement a database connector for this workload we need to extend three classes: `Db`, `OperationHandler`, and `DbConnectionState`.
+We'll explain each one shortly, but first please refer to the complete code for this fictional database connector, below.
 
 ```java
 public class BasicDb extends Db {
@@ -133,5 +133,23 @@ public class BasicDb extends Db {
     }
 }
 ```
+##### OperationHandler
+Starting with the `OperationHandler` implementations, we see there there two implementations (`ReadOperationHandler` and `UpdateOperationHandler`) one for each `Operation` type in the workload. This is a hard requirement imposed by the driver. 
 
-more words
+Focussing on `ReadOperationHandler`, let's take a closer look. 
+The generic type parameter from the class definition (`ReadOperationHandler extends OperationHandler<ReadOperation>`) tells us that the handler takes a `ReadOperation` as input.
+
+Looking more closely, the `executeOperation(ReadOperation operation)` method breaks down as follows.
+First, the parameters are extracted from the `ReadOperation` instance and repackaged into the format expected by the system under test, in this case a `Map`.
+
+Next, the vendor-specific database connection `client` (more details below) is retrieved via the 'OperationHandler.dbConnectionState()' method (which in turn calls `Db.dbConnectionState()`). 
+This is the recommended way of accessing shared state from within the `executeOperation()` method.
+Then using `client` the operation is processed (e.g., by sending a query to a remote database server) and a result obtained (`Object result = client.execute(queryString, queryParams)`).
+
+Finally, `ReadOperationHandler` returns the result, which is an `Integer` (remember, `ReadOperation extends Operation<Integer>`). This is done via a convenience method provided by `Operation`, `Operation.buildResult(int resultCode, RESULT_TYPE result)`. 
+
+Note, `resultCode` is an optional parameter. Its sole purpose to be used as a debugging aid. See the [Running a benchmark](Running a Benchmark) section for more details.            
+
+##### Db
+
+##### DbConnectionState
