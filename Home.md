@@ -12,4 +12,5 @@ To learn more about the driver, refer to the following sections:
 #### Advanced
 * [Defining a new workload](Implementing a Workload)
 
-#### Trouble Shooting
+#### Troubleshooting
+* [Troubleshooting & FAQ](Troubleshooting)
