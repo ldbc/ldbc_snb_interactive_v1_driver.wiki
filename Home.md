@@ -8,9 +8,7 @@ To learn more about the driver, refer to the following sections:
 * [Implementing a database connector for an existing workload](Implementing a Database Connector)
 * [Driver configuration](Driver Configuration)
 * [Running a benchmark](Running a Benchmark)
+* [Troubleshooting & FAQ](Troubleshooting)
 
 #### Advanced
 * [Defining a new workload](Implementing a Workload)
-
-#### Troubleshooting
-* [Troubleshooting & FAQ](Troubleshooting)
