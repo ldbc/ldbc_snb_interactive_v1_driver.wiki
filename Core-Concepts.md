@@ -21,8 +21,3 @@ It is responsible for registering `OperationHandler` classes with the driver dur
 The `OperationHandler` class is as it sounds, it is not much more than a function that takes an `Operation` instance as input, and returns an `OperationResult` as output upon completion.
 
 Finally, the `DbConnectionState` provides a the mechanism for the driver to give `OperationHandler` instances access to managed shared state, e.g., connection pools. Implementing this class is optional, but is likely necessary.
-
-### Implementing a Database Connector
-### Validating a Database Connector
-### Running a Workload using a Database Connector
-### Reading Results
