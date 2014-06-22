@@ -1,2 +1,15 @@
-Hello
-[Core Concepts](Core Concepts)
+## Introduction
+The driver is a load testing tool, it generates a workload, executes that workload against a database, measures performance, (optionally) validates database correctness, then reports the benchmark results upon completion.
+
+## Further Reading
+To learn more about the driver, refer to the following sections:
+
+### Basics
+* [Core Concepts](Core Concepts)
+* [Implementing a Database Connector](Implementing a Database Connector)
+
+### Advanced
+* [Implementing a Workload](Implementing a Workload)
+
+### Trouble Shooting
+* [Core Concepts](Core Concepts)
