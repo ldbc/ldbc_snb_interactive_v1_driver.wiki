@@ -101,8 +101,8 @@ public class BasicDb extends Db {
             // TODO replace with actual query string
             String queryString = null;
 
-            Integer result =
-                    (Integer) ((BasicDbConnectionState) dbConnectionState()).client().execute(queryString, queryParams);
+            BasicClient client = ((BasicDbConnectionState) dbConnectionState()).client();
+            Integer result = (Integer) client.execute(queryString, queryParams);
 
             return operation.buildResult(0, result);
         }
@@ -119,8 +119,8 @@ public class BasicDb extends Db {
             // TODO replace with actual query string
             String queryString = null;
 
-            Object result =
-                    ((BasicDbConnectionState) dbConnectionState()).client().execute(queryString, queryParams);
+            BasicClient client = ((BasicDbConnectionState) dbConnectionState()).client();
+            Object result = client.execute(queryString, queryParams);
 
             return operation.buildResult(0, result);
         }
