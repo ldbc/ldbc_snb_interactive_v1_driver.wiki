@@ -1,4 +1,11 @@
-##### Running a Workload using a Database Connector
+Once the necessary classes (`Workload`, `Db`, `OperationHandler`, `DbConnectionState`) have been implemented and configuration parameters have been selected the benchmark can be run.
+
+As explained in [Driver configuration](Driver Configuration), the driver can be configured both via commandline arguments and from configuration files. 
+When passing parameters in via configuration file all parameters are set using the same `parameter_name=parameter_value` notation.
+However, when passing parameters in via commandline there is a distinction between core driver parameters and other, user-defined parameters.
+
+All core driver parameters have their own commandline argument names, while any `Workload`-/`Db`-specific parameters must be passed in using the `-p parameter_name=parameter_value` notation.
+For a more thorough example, see below.
 
 ```
 usage: java -cp core-VERSION.jar com.ldbc.driver.Client [-db <classname>] [-del <duration>] [-gctd <duration>]
@@ -35,4 +42,9 @@ usage: java -cp core-VERSION.jar com.ldbc.driver.Client [-db <classname>] [-del 
    -w,--workload <classname>                      classname of the Workload to use (e.g.
                                                   com.ldbc.driver.workloads.simple.SimpleWorkload)
 ```
+
+To test driver try "simpleworkload", which has few configuration options and comprises of only basic key/value operations:
+
+	java -cp target/core-0.2-SNAPSHOT.jar com.ldbc.driver.Client -db com.ldbc.driver.workloads.simple.db.BasicDb -P workloads/simple/simpleworkload.properties -P src/main/resources/ldbc_driver_default.properties
+
 ##### Reading Results
