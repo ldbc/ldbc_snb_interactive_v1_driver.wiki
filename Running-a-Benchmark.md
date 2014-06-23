@@ -6,7 +6,7 @@ However, when passing parameters in via commandline there is a distinction betwe
 
 All core driver parameters have their own commandline argument names, while any `Workload`-/`Db`-specific parameters must be passed in using the `-p parameter_name=parameter_value` notation.
 
-Finally, the general pattern for running a benchmark using the driver is as follows:
+The general pattern for running a benchmark using the driver is as follows:
 
 ```
 usage: java -cp core-VERSION.jar com.ldbc.driver.Client [-db <classname>] [-del <duration>] [-gctd <duration>]
@@ -46,6 +46,4 @@ usage: java -cp core-VERSION.jar com.ldbc.driver.Client [-db <classname>] [-del 
 
 For a concrete example using the `com.ldbc.driver.workloads.simple.SimpleWorkload` workload that is shipped with the driver:
 
-	java -cp target/core-0.2-SNAPSHOT.jar com.ldbc.driver.Client -db com.ldbc.driver.workloads.simple.db.BasicDb -P workloads/simple/simpleworkload.properties -P src/main/resources/ldbc_driver_default.properties
-
-##### Reading Results
+	java -cp target/core-0.2-SNAPSHOT.jar com.ldbc.driver.Client -db com.ldbc.driver.workloads.simple.db.BasicDb -P workloads/simple/simpleworkload.properties -P workloads/ldbc_driver_default.properties
