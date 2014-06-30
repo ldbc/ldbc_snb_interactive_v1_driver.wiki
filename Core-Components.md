@@ -43,7 +43,7 @@ For example, the _RetrieveUserProfile_ operation may have one parameter named _u
 
 Finally, a workload definition must result in a deterministic workload. That is, given the same workload definition the driver will generate the same stream of operations.
 
-The driver ships with a number of workload definitions. At present it ships with one official LDBC workload (`LdbcSnbInteractiveWorkload`) and one example workload definition (`SimpleWorkload`) - more are in development. In addition, the driver includes a library of tools to assist others in defining their own workloads.
+The driver ships with a number of workload definitions. At present it ships with one official LDBC workload (`LdbcSnbInteractiveWorkload`) and one example workload definition (`SimpleWorkload`) - more are in development. In addition, the driver includes a library of tools to assist and encourage others to define their own workloads (see [Implementing a Workload](Implementing a Workload) for more on this).
 
 ### Database Connector
 To execute the generated load against a real database management system the driver must be provided with a database connector.
