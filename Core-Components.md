@@ -33,10 +33,12 @@ When the driver runs it generates a workload: a stream of _operations_ (`Operati
 The contents of that operation stream is defined by a workload definition, which can be created by extending the `Workload` class (for more details see [Implementing a Workload](Implementing a Workload)).
 
 Every `Operation` in the generated stream has the following attributes: 
-* **Type**: 
-* Parameters 
-* Scheduled start time (when they are scheduled to be executed)
-* Expected result (both expected format and expected content, for use during validation)
+* **Type**: Used to group semantically equivalent operations. Example operation types would be _RetrieveUserProfile_, _RetrieveFriendsOfFriendsOfUser_, and _CreateNewUserProfile_.
+* **Classification**: Defines the way an operation must be scheduled/executed. 
+This is out of scope here, refer to [Implementing a Workload](Implementing a Workload) and [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution) for more details.
+* **Parameters**:
+* **Scheduled start time (when they are scheduled to be executed)**:
+* **Expected result (both expected format and expected content, for use during validation)**:
 
 Finally, a workload definition must result in a deterministic workload. That is, given the same workload definition the driver will generate the same stream of operations.
 
