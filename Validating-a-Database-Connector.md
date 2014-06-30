@@ -2,7 +2,7 @@ After a database connector (i.e., implementations of `Db`, `OperationHandler`, `
 
 It is the responsibility of the workload developer to also provide a _validation dataset_ and _validation operation set_, which others can then use to test their database connector implementations.
 
-Logically, the _validation operation set_ is a stream of _operation-result_ pairs, and in practice it could be realized with a _something-separated file_, e.g.:
+Logically, the _validation operation set_ is a stream of _operation-result_ pairs, and in practice it could be realized with a _something-separated file_ (e.g. `validation_parameters.csv`):
 
 ```
 serializedOperation|serializedOperationResult
@@ -35,10 +35,9 @@ And the following content:
 ["com.workloads.imaginary.ReadOperation","tableZ","key3",["fieldE","fieldF"]]|42
 ...
 ...
-...
 ```
 
-Running Validation
+Finally, to validate our database connector (`BasicDb`) we run the driver with the `-vdb/--validatedatabase` parameter, as follows:
 
 ``` console
 java -cp target/core-0.2-SNAPSHOT.jar com.ldbc.driver.Client 
@@ -48,11 +47,15 @@ java -cp target/core-0.2-SNAPSHOT.jar com.ldbc.driver.Client
 -P workloads/ldbc_driver_default.properties
 ```
 
-Results
+The driver will then execute each operation in the validation operation set, and compare the results from `com.mythical.BasicDb` against the expected results, obtained from `workloads/imaginary/validation_parameters.csv`.
+
+If the database connector returns correct results for every operation, the driver will output something like:
 
 ``` console
 Database Validation Successful
 ```
+
+If the database connector returns an correct result, the driver will output something like:
 
 ``` console
 Database validation failed
