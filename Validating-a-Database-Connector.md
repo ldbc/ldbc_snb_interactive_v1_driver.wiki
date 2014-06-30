@@ -6,7 +6,8 @@ asdf
 serializedOperation|serializedOperationResult
 ```
 
-af
+operation `ReadOperation` has parameters `String table`, `String key`, and `List<String> fields`, 
+and has result type `Integer`.
 
 ```
 ["com.workloads.imaginary.ReadOperation","tableX","key1",["fieldA","fieldB"]]|1]
