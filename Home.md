@@ -10,7 +10,7 @@ To learn more about the driver, refer to the following sections:
 
 ##### Basics
 
-* [Core components](Core Components) **[TODO: extend]**
+* [Core components](Core Components)
 * [Implementing a database connector for an existing workload](Implementing a Database Connector)
 * [Validating the correctness of a database connector implementation](Validating a Database Connector)
 * [Driver configuration](Driver Configuration) **[TODO: extend]**
