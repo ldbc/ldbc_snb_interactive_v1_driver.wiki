@@ -52,6 +52,8 @@ usage: java -cp core-VERSION.jar com.ldbc.driver.Client [-cvp <path|count>] [-db
 For a concrete example using the `com.ldbc.driver.workloads.simple.SimpleWorkload` workload that is shipped with the driver:
 
 ``` console
-java -cp target/core-0.2-SNAPSHOT.jar com.ldbc.driver.Client -db com.ldbc.driver.workloads.simple.db.BasicDb 
--P workloads/simple/simpleworkload.properties -P workloads/ldbc_driver_default.properties
+java -cp target/core-0.2-SNAPSHOT.jar com.ldbc.driver.Client 
+-db com.ldbc.driver.workloads.simple.db.BasicDb 
+-P workloads/simple/simpleworkload.properties 
+-P workloads/ldbc_driver_default.properties
 ```
