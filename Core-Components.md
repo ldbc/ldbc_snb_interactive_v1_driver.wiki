@@ -1,6 +1,25 @@
-### Client
-**TODO**
+The driver is a load generator, it generates a stream of operations, executes those operations (e.g. queries) against some system under test (e.g. database), measures performance metrics, then generates a report upon completion.
 
+The driver is capable of generating parallel workloads (e.g. concurrent reads and writes), while respecting the configured operation mix and ensuring that ordering between dependent operations is maintained (for more details see [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution)).
+
+This program is parallel, though currently only multi-core - a cluster version will be added later. Generating the inserts in parallel is not trivial, since the graph structure is complex and we do not want to insert e.g. a post before a user has registered or before two users have friended (otherwise, referential integrity constraints might get violated). The query driver keeps track of progress of  all its parallel clients generating inserts and synchronizes them were necessary. 
+
+ The query driver inserts the events in parallel, yet ensures that referential integrity is ensured, i.e. when adding a friendship edge, it has ensured that the friend already exists in the network. Note that it is not trivial to guarantee this with parallel client sessions and a complex graph structure (one cannot partition the workload among the clients without still having dependencies).
+
+Configuration,
+Runtime,
+Workload, 
+Database Connector
+Metrics Collector
+
+
+Operations 
+to be executed against some system.
+The contents of that operation stream is defined by a workload definition, which can be created by extending the `Workload` class.
+Every `Operation` in the generated stream has: a type, parameters, a scheduled start time (when they are scheduled to be executed), and an expected result (both expected format and expected content, for use during validation).
+Finally, a workload definition must result in a deterministic workload. That is, given the same workload definition the driver will generate the same stream of operations.
+
+The driver ships with a number of workload definitions. At present it ships with one official LDBC workload (`LdbcSnbInteractiveWorkload`) and one example workload definition (`SimpleWorkload`) - more are in development. In addition, the driver includes a library of tools to assist others in defining their own workloads.
 ### Configuration
 **TODO**
 
