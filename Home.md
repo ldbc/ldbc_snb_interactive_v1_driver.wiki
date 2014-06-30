@@ -5,8 +5,11 @@ To learn more about the driver, refer to the following sections:
 
 ### Concepts
 * [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution)
+
 ### Practical
+
 ##### Basics
+
 * [Core components](Core Components) **[TODO: extend]**
 * [Implementing a database connector for an existing workload](Implementing a Database Connector)
 * [Validating the correctness of a database connector implementation](Validating a Database Connector)
@@ -16,5 +19,6 @@ To learn more about the driver, refer to the following sections:
 * [Troubleshooting & FAQ](Troubleshooting) **[TODO: first draft]**
 
 ##### Advanced
+
 * [Defining a new workload](Implementing a Workload) **[TODO: first draft]**
 * [Creating validation parameters for a workload definition](Creating Validation Parameters) **[TODO: first draft]**
