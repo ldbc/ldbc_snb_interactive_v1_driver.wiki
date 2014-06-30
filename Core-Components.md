@@ -13,7 +13,19 @@ In addition, it has mechanisms that allow configuration parameters to be passed 
 For more information refer to [Driver Configuration](Driver Configuration), [Implementing a Database Connector](Implementing a Database Connector), and [Implementing a Workload](Implementing a Workload).
 
 ### Runtime
-**TODO**
+The runtime, responsible for generating the actual load, is the most complex component.
+Among other things it takes as input a workload definition (`Workload` instance) and a set of configuration parameters (`DriverConfiguration` instance).
+It then configures the execution resources (e.g., thread pools) necessary to generate the desired workload,
+and generates that load.
+
+The complexity of the runtime is due, largely, to a number of properties that it ensures:
+* Regardless of the hardware on which the driver runs, the generated workload will always be the same, i.e., the throughput of generated operations does not depend on the available resources.
+If the environment in which the driver is run has insufficient resources, to generate the defined load, the driver will purposely terminate, providing a error message as to why it did so.
+* Via the _Workload_ and _Configuration_ components, the driver allows for constraints regarding the ordering between dependent operations to be defined. 
+The runtime component must then be capable of executing that workload in parallel, while ensuring that those configured ordering constraints are maintained.
+
+As this is a complex component the description of it is largely out of scope here, but a more detailed discussion of its design can be found in
+[Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution).
 
 ### Workload
 When the driver runs it generates a workload: a stream of _operations_ (`Operation` instances) to be executed against some system.
