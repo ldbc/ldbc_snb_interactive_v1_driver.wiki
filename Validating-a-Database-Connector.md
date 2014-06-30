@@ -21,13 +21,18 @@ You'll recall, our example workload contained two operations: `ReadOperation` an
 As only `ReadOperation` returns a value, this is the only operation type that will appear in the validation operation set for this workload.
 
 Remember also that `ReadOperation` has three parameters (`String table`, `String key`, and `List<String> fields`) and returned an `Integer`. 
-
-Given this information, the validation operation set file could something like this:
+Given this information, the validation operation set file could have the following format:
 
 ```
-["com.workloads.imaginary.ReadOperation","tableX","key1",["fieldA","fieldB"]]|1]
-["com.workloads.imaginary.ReadOperation","tableY","key2",["fieldC","fieldD"]]|2]
-["com.workloads.imaginary.ReadOperation","tableZ","key3",["fieldE","fieldF"]]|42]
+[operationType,table,key,fields]|result
+```
+
+And the following content:
+
+```
+["com.workloads.imaginary.ReadOperation","tableX","key1",["fieldA","fieldB"]]|1
+["com.workloads.imaginary.ReadOperation","tableY","key2",["fieldC","fieldD"]]|2
+["com.workloads.imaginary.ReadOperation","tableZ","key3",["fieldE","fieldF"]]|42
 ...
 ...
 ...
