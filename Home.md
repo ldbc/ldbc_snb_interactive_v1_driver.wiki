@@ -4,7 +4,7 @@ The driver is a load testing tool, it generates a workload, executes that worklo
 To learn more about the driver, refer to the following sections:
 
 ### Concepts
-* [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution)
+* [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution) **[TODO: first draft]**
 
 ### Practical
 
