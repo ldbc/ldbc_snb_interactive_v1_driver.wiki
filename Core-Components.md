@@ -20,7 +20,8 @@ and generates that load.
 
 The complexity of the runtime is due, largely, to a number of properties that it ensures:
 * Regardless of the hardware on which the driver runs, the generated workload will always be the same, i.e., the throughput of generated operations does not depend on the available resources.
-If the environment in which the driver is run has insufficient resources, to generate the defined load, the driver will purposely terminate, providing a error message as to why it did so.
+If the environment in which the driver is run has insufficient resources, to generate the defined load, the driver will purposely terminate, providing an error message as to why it did so.
+Rational for designing the driver to behave in this manner is that a workload definition is viewed (as much as possible) as the description of a scientific experiment, i.e., (as much as possible) it should be deterministic/repeatable.
 * Via the _Workload_ and _Configuration_ components, the driver allows for constraints regarding the ordering between dependent operations to be defined. 
 The runtime component must then be capable of executing that workload in parallel, while ensuring that those configured ordering constraints are maintained.
 
