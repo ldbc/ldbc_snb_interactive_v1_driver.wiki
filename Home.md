@@ -6,7 +6,7 @@ To learn more about the driver, refer to the following sections:
 ### Concepts
 ### Practical
 ##### Basics
-* [Core abstractions/components](Core Abstractions/Components) **[TODO: extend]**
+* [Core components](Core Abstractions/Components) **[TODO: extend]**
 * [Implementing a database connector for an existing workload](Implementing a Database Connector)
 * [Validating the correctness of a database connector implementation](Validating a Database Connector)
 * [Driver configuration](Driver Configuration) **[TODO: extend]**
