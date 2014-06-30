@@ -3,9 +3,9 @@ The driver is a load testing tool, it generates a workload, executes that worklo
 
 To learn more about the driver, refer to the following sections:
 
-## Concepts
-## Practical
-#### Basics
+### Concepts
+### Practical
+##### Basics
 * [Core concepts](Core Concepts) **[TODO: extend]**
 * [Implementing a database connector for an existing workload](Implementing a Database Connector)
 * [Validating the correctness of a database connector implementation](Validating a Database Connector)
@@ -13,6 +13,7 @@ To learn more about the driver, refer to the following sections:
 * [Running a benchmark](Running a Benchmark)
 * [Making sense of the benchmark results report](Reading Benchmark Results) **[TODO: first draft]**
 * [Troubleshooting & FAQ](Troubleshooting) **[TODO: first draft]**
-#### Advanced
+
+##### Advanced
 * [Defining a new workload](Implementing a Workload) **[TODO: first draft]**
 * [Creating validation parameters for a workload definition](Creating Validation Parameters) **[TODO: first draft]**
