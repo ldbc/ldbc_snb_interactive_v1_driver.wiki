@@ -41,7 +41,7 @@ Database Validation Successful
 ``` console
 Database validation failed
 Invalid operation result
-Operation: ReadOpation{table="tableX", key="key1", fields=["fieldA","fieldB"]}
+Operation: ReadOperation{table="tableX", key="key1", fields=["fieldA","fieldB"]}
 Expected Result: 1
 Actual Result: 2
 ```
