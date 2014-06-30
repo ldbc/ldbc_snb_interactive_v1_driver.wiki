@@ -36,7 +36,8 @@ Every `Operation` in the generated stream has the following attributes:
 * **Type**: Used to group semantically equivalent operations. Example operation types would be _RetrieveUserProfile_, _RetrieveFriendsOfFriendsOfUser_, and _CreateNewUserProfile_.
 * **Classification**: Defines the way an operation must be scheduled/executed. 
 This is out of scope here, refer to [Implementing a Workload](Implementing a Workload) and [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution) for more details.
-* **Parameters**:
+* **Parameters**: Operations may be of the same semantic nature, yet still different.
+For example, _RetrieveUserProfile_ operation may have one parameter named _userId_, and two instances of _RetrieveUserProfile_ may have different values for _userId_, i.e., they refer to the profile of a different user.
 * **Scheduled start time (when they are scheduled to be executed)**:
 * **Expected result (both expected format and expected content, for use during validation)**:
 
