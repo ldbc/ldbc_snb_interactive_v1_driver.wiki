@@ -30,8 +30,14 @@ As this is a complex component the description of it is largely out of scope her
 
 ### Workload
 When the driver runs it generates a workload: a stream of _operations_ (`Operation` instances) to be executed against some system.
-The contents of that operation stream is defined by a workload definition, which can be created by extending the `Workload` class.
-Every `Operation` in the generated stream has: a type, parameters, a scheduled start time (when they are scheduled to be executed), and an expected result (both expected format and expected content, for use during validation).
+The contents of that operation stream is defined by a workload definition, which can be created by extending the `Workload` class (for more details see [Implementing a Workload](Implementing a Workload)).
+
+Every `Operation` in the generated stream has the following attributes: 
+* **Type**: 
+* Parameters 
+* Scheduled start time (when they are scheduled to be executed)
+* Expected result (both expected format and expected content, for use during validation)
+
 Finally, a workload definition must result in a deterministic workload. That is, given the same workload definition the driver will generate the same stream of operations.
 
 The driver ships with a number of workload definitions. At present it ships with one official LDBC workload (`LdbcSnbInteractiveWorkload`) and one example workload definition (`SimpleWorkload`) - more are in development. In addition, the driver includes a library of tools to assist others in defining their own workloads.
