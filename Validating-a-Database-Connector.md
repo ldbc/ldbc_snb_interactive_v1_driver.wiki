@@ -1,4 +1,6 @@
-To validate 
+After a database connector (i.e., implementations of `Db`, `OperationHandler`, `DbConnectionState`) has been created, it needs to be tested for correctness. In addition to whatever tests you have (hopefully) performed yourself, the driver provides a mechanism for testing your database connector against a given workload and dataset.
+
+It is the responsibility of the workload developer to also provide a _validation dataset_ and _validation operation set_, which others can then use to test their database connector implementations.
 
 asdf
 
