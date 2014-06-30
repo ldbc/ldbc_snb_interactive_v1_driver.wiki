@@ -8,7 +8,9 @@ It is capable of generating parallel workloads (e.g. concurrent reads and writes
 The various components that make up the driver are: Configuration, Runtime, Workload, Database Connector, Metrics Collector, and Reporting. These are summarized below:
 
 ### Configuration
-**TODO**
+To provide a convenient means of customizing its behavior, the driver has many configuration parameters.
+In addition, it has mechanisms that allow configuration parameters to be passed to implementations of its internal, pluggable components, e.g., `Workload` and `Db`.
+For more information refer to [Driver Configuration](Driver Configuration), [Implementing a Database Connector](Implementing a Database Connector), and [Implementing a Workload](Implementing a Workload).
 
 ### Runtime
 **TODO**
