@@ -37,7 +37,7 @@ And the following content:
 ...
 ```
 
-Finally, to validate our database connector (`BasicDb`) we run the driver with the `-vdb/--validatedatabase` parameter, as follows:
+Finally, to validate our database connector (`BasicDb`) we run the driver with the `-vdb/--validatedatabase` parameter (see [Driver Configuration](Driver Configuration) for more details), as follows:
 
 ``` console
 java -cp target/core-0.2-SNAPSHOT.jar com.ldbc.driver.Client 
