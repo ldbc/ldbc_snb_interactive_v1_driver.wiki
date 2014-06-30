@@ -62,8 +62,6 @@ The `OperationHandler` class is as it sounds, it is not much more than a functio
 
 Finally, the `DbConnectionState` provides the mechanism for the driver to give `OperationHandler` instances access to managed shared state, e.g., connection pools. Implementing this class is optional, but is likely necessary.
 
-### Metrics Collector
-**TODO**
-
-### Reporting
-**TODO**
+### Metrics Collecting & Reporting
+A number of components work together to measure performance data, collect the measurements, calculate metrics and, finally, generate and export those metrics as a report upon benchmark completion.
+For more information regarding the metrics that are measured and they can be read from the generated report see [Reading Benchmark Results](Reading Benchmark Results).
