@@ -1,32 +1,16 @@
-The driver is a load generator, it generates a stream of operations, executes those operations (e.g. queries) against some system under test (e.g. database), measures performance metrics, then generates a report upon completion.
+The driver is a load generator, designed for benchmarking database management systems.
+It takes as input a workload definition, a database connector, and a set of configuration parameters. 
+It then generates a workload (i.e., stream of operations) in conformance with the workload definition, and executes those operations against some system using the provided database connector.
+During execution the driver continuously measures performance metrics, then upon completion it generates a report of those metrics.
 
-The driver is capable of generating parallel workloads (e.g. concurrent reads and writes), while respecting the configured operation mix and ensuring that ordering between dependent operations is maintained (for more details see [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution)).
+It is capable of generating parallel workloads (e.g. concurrent reads and writes), while respecting the configured operation mix and ensuring that ordering between dependent operations is maintained (for more details see [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution) and [Implementing a Workload ](Implementing a Workload)).
 
-This program is parallel, though currently only multi-core - a cluster version will be added later. Generating the inserts in parallel is not trivial, since the graph structure is complex and we do not want to insert e.g. a post before a user has registered or before two users have friended (otherwise, referential integrity constraints might get violated). The query driver keeps track of progress of  all its parallel clients generating inserts and synchronizes them were necessary. 
+The various components that make up the driver are: Configuration, Runtime, Workload, Database Connector, Metrics Collector, and Reporting. These are summarized below:
 
- The query driver inserts the events in parallel, yet ensures that referential integrity is ensured, i.e. when adding a friendship edge, it has ensured that the friend already exists in the network. Note that it is not trivial to guarantee this with parallel client sessions and a complex graph structure (one cannot partition the workload among the clients without still having dependencies).
-
-Configuration,
-Runtime,
-Workload, 
-Database Connector
-Metrics Collector
-
-
-Operations 
-to be executed against some system.
-The contents of that operation stream is defined by a workload definition, which can be created by extending the `Workload` class.
-Every `Operation` in the generated stream has: a type, parameters, a scheduled start time (when they are scheduled to be executed), and an expected result (both expected format and expected content, for use during validation).
-Finally, a workload definition must result in a deterministic workload. That is, given the same workload definition the driver will generate the same stream of operations.
-
-The driver ships with a number of workload definitions. At present it ships with one official LDBC workload (`LdbcSnbInteractiveWorkload`) and one example workload definition (`SimpleWorkload`) - more are in development. In addition, the driver includes a library of tools to assist others in defining their own workloads.
 ### Configuration
 **TODO**
 
 ### Runtime
-**TODO**
-
-### Metrics Collector
 **TODO**
 
 ### Workload
@@ -52,3 +36,9 @@ It is responsible for registering `OperationHandler` classes with the driver dur
 The `OperationHandler` class is as it sounds, it is not much more than a function that takes an `Operation` instance as input, and returns an `OperationResult` as output upon completion.
 
 Finally, the `DbConnectionState` provides a the mechanism for the driver to give `OperationHandler` instances access to managed shared state, e.g., connection pools. Implementing this class is optional, but is likely necessary.
+
+### Metrics Collector
+**TODO**
+
+### Reporting
+**TODO**
