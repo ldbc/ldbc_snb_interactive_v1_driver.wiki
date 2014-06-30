@@ -2,26 +2,35 @@ After a database connector (i.e., implementations of `Db`, `OperationHandler`, `
 
 It is the responsibility of the workload developer to also provide a _validation dataset_ and _validation operation set_, which others can then use to test their database connector implementations.
 
-asdf
-
-
-Validation File Format
+Logically, the _validation operation set_ is a stream of _operation-result_ pairs, and in practice it could be realized with a _something-separated file_, e.g.:
 
 ```
 serializedOperation|serializedOperationResult
 ```
 
-From Our Example
+The general process is as follows:
+1. Implement database connector
+2. Load validation dataset into database under test
+3. Run validation operation set against database, using database connector
 
-Operation `ReadOperation` has parameters `String table`, `String key`, and `List<String> fields`, 
-and has result type `Integer`.
+This is explained in a little more detail below, using the example database and workload that were introduced in [Implementing a Database Connector](Implementing a Database Connector).
 
-Example Validation File
+### Imaginary Example
+
+You'll recall, our example workload contained two operations: `ReadOperation` and `UpdateOperation`.
+As only `ReadOperation` returns a value, this is the only operation type that will appear in the validation operation set for this workload.
+
+Remember also that `ReadOperation` has three parameters (`String table`, `String key`, and `List<String> fields`) and returned an `Integer`. 
+
+Given this information, the validation operation set file could something like this:
 
 ```
 ["com.workloads.imaginary.ReadOperation","tableX","key1",["fieldA","fieldB"]]|1]
 ["com.workloads.imaginary.ReadOperation","tableY","key2",["fieldC","fieldD"]]|2]
 ["com.workloads.imaginary.ReadOperation","tableZ","key3",["fieldE","fieldF"]]|42]
+...
+...
+...
 ```
 
 Running Validation
