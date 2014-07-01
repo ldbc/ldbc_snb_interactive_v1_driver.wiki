@@ -1,5 +1,11 @@
 **TODO**
 
+``` console
+java -cp core.jar com.ldbc.driver.Client 
+-db com.ldbc.driver.workloads.simple.db.BasicDb 
+-P workloads/simple/simpleworkload.properties 
+-P workloads/ldbc_driver_default.properties
+```
 Units
 
 Start Time
