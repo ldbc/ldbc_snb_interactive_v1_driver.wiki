@@ -20,19 +20,14 @@ Two 'levels' of metrics are reported by the driver, _summary_ and _per-operation
 Summary metrics are measures that have been aggregated across an entire benchmark run, they are very simple.
 Per operation type metrics drill deeper into how the system under test performed, and the results are grouped by operation type. See below for more explanations of each:
 
-#### one
+#### Summary Metrics
+* **Units**: Time units that latencies were measured in
+* **Start Time**: Start time (wall clock time) of first operation in workload
+* **Finish Time**: Time at which the last operation execution completed
+* **Total Run Time**: Duration between _Start Time_ and _Finish Time_
+* **Total Operation Count**: Number of operations that were executed during the benchmark run
 
-##### two
-
-Units
-
-Start Time
-
-Finish Time
-
-Total Run Time
-
-Total Operation Count
+#### Per Operation Type Metrics
 
 Per Operation Type
 * Operation Count
