@@ -9,20 +9,58 @@ During driver initialization they are passed to `Workload` implementations via `
 ### Parameter meanings
 
 First of all, some parameters control complex internal mechanisms within the driver, and therefore should not be changed without a solid understanding of why these mechanisms exist and how they operate. 
-A discussion of those, more complex, parameters is out of scope here, but will be added later in pages like [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution).
+Although all parameters will be listed below, a discussion of the more complex settings is out of scope here. 
+More thorough explanations will be added later, in pages like [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution).
 
-For explanations of the more common parameters, please refer to the following list:
-* `status`: if `true`, the driver will print a status update to the console every few seconds, during benchmark execution
-* `threadcount`: Size of thread pool to use for execution `OperationHandler` instances
-* `resultfile`: Path to where the benchmark results will be written
-* `timeunit`: The time unit performance metrics will be measured and reported in
-* `toleratedexecutiondelay`: As mentioned in [Core concepts](Core Concepts), every `Operation` instance has a scheduled start time, the time at which the driver will schedule its corresponding `OperationHandler` instance for execution. However, if the driver is not able to schedule an `Operation` within some duration after the scheduled start time it will terminate the benchmark run. This duration is specified by `toleratedexecutiondelay`, in milliseconds
-* `validatedatabase`: If `true` the driver will execute a series of tests against the provided `Db` implementation, to verify that the implementation is correct. Useful when developing a database connector.
-* `validateworkload`: If `true` the driver will execute a series of tests against the provided `Workload` implementation, to verify that is fulfills all requirements.
-* `workloadstatistics`: If `true` the driver will calculate things like operation mix, operation count, target throughput, the time intervals between `Operation` instances of different types, and more. It will then print those statistics to the console. Generally useful for gaining a better understanding of the behavior of a given `Workload` implementation, and especially useful when developing your own `Workload` implementation.
-* `operationcount`: Specifies the number of operations to generate during benchmark execution
-* `workload`: Specifies the `Workload` implementation to use. The value of this parameter should be the fully qualified class name of the `Workload` subclass, e.g., `com.ldbc.driver.workloads.ldbc.snb.interactive.LdbcSnbInteractiveWorkload`
-* `database`: Specifies the `Db` implementation to use. Fully qualified class name of the 'Db' subclass, e.g., `com.ldbc.driver.workloads.ldbc.snb.interactive.db.NothingDb`
+#### Common parameters
+
+* `status`: **boolean**. If `true`, the driver will print a status update to the console every few seconds, during benchmark execution
+* `threadcount`: **integer**. Size of thread pool to use for execution `OperationHandler` instances
+* `resultfile`: **string**. Path to where the benchmark results will be written
+* `timeunit`: **enum**. The time unit performance metrics will be measured and reported in. Possible values are: NANOSECONDS, MICROSECONDS, MILLISECONDS, SECONDS, MINUTES
+* `validatedatabase`: **string**. Path that specifies where to find the validation parameters file (see [Validating a Database Connector](Validating a Database Connector)).
+If parameter is set database validation is enabled, i.e., driver will check if the provided database implementation is correct: a series of tests will be executed against the provided `Db` implementation. Useful when developing a database connector.
+* `validateworkload`: **boolean**. If `true` the driver will execute a series of tests against the provided `Workload` implementation, to verify that it fulfills all requirements. Useful when implementing a workload (see [Implementing a Workload](Implementing a Workload)).
+* `workloadstatistics`: **boolean**. If `true` the driver will calculate things like operation mix, operation count, target throughput, the time intervals between `Operation` instances of different types, and more. It will then print those statistics to the console. Generally useful for gaining a better understanding of the behavior of a given `Workload` implementation, and especially useful when developing your own `Workload` implementation (see [Implementing a Workload](Implementing a Workload)).
+* `operationcount`: **long**. Specifies the number of operations to generate during benchmark execution
+* `workload`: **string**. Specifies the `Workload` implementation to use. The value of this parameter should be the fully qualified class name of the `Workload` subclass, e.g., `com.workloads.imaginary.BasicWorkload`
+* `database`: **string**. Specifies the `Db` implementation to use. Fully qualified class name of the 'Db' subclass, e.g., `com.mythical.BasicDb`
+
+#### Advanced parameters
+
+* `toleratedexecutiondelay`: **long** (milliseconds). As mentioned in [Core concepts](Core Concepts), every `Operation` instance has a scheduled start time, the time at which the driver will schedule its corresponding `OperationHandler` instance for execution. However, if the driver is not able to schedule an `Operation` within some duration after the scheduled start time it will terminate the benchmark run. This duration is specified by `toleratedexecutiondelay`, in milliseconds. See [Importance of Adhering to the Workload Definition](Importance of Adhering to the Workload Definition) for a more thorough discussion
+* `timecompressionratio`: **double**.
+
+
+
+# used to 'compress'/'stretch' durations between operation start times to increase/decrease benchmark load
+# e.g. 2.0 = run benchmark 2x slower, 0.1 = run benchmark 10x faster
+# IMPORTANT: also applied to gctdeltaduration, i.e., gctdeltaduration value will be compressed/stretched too
+# DOUBLE
+timecompressionratio=1.0
+
+# minimum duration that separates any two dependent operations in the workload
+# e.g. if minimum duration between any pair of dependent operations is 100ms, gctdeltaduration can be at most 100
+# IMPORTANT: the value set here assumes a timecompressionratio of '1.0'
+#            timecompressionratio will be applied to this configured value
+#            e.g. if config has gctdeltaduration=100 & timecompressionratio=2.0, driver will set gctdeltaduration to 200
+#            if you change timecompressionratio change gctdeltaduration proportionately
+# LONG (milliseconds)
+gctdeltaduration=1800000
+
+# NOT USED AT PRESENT - reserved for distributed driver mode
+# specifies the addresses of other driver processes, so they can find each other
+# LIST (e.g., peer1|peer2|peer3)
+peeridentifiers=
+
+# generate validation parameters file for validating correctness of database implementations
+# parameter values specify: (1) where to create the validation parameters file (2) how many validation parameters to generate
+# STRING|INTEGER (e.g., validation_parameters.csv|1000)
+# createvalidationparameters=
+
+# sleep duration (ms) injected into busy wait loops (to reduce CPU consumption)
+# LONG (milliseconds)
+spinnerwaitduration=10
 
 ### Passing parameters to the driver
 
