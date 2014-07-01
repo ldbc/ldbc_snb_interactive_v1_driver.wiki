@@ -33,8 +33,9 @@ That is, if multiple configuration files contain values for the same parameters,
 See also [Running a benchmark](Running a Benchmark). 
 * **Commandline**: 
 Configuration parameters can be passed to the driver via commandline arguments.
-Setting values for _core_ parameters
-Note, any parameter values set via commandline will have precedence over (overwrite) values set via configuration file. For more details refer to the [Running a benchmark](Running a Benchmark) section. 
+Every _core_ parameter has a predefined name and is set using a specific notation, see below.
+To pass in _user-defined_ parameters use the `-p name|value` notation.
+Note, any parameter values set via commandline will have precedence over (overwrite) values set via configuration file.
 
 #### Setting Parameters via Commandline
 
