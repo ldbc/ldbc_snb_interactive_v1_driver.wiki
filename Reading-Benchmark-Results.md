@@ -1,9 +1,13 @@
-**TODO**
+asdfsa
+
+`-rf basic_workload_results.json`
 
 ``` console
 java -cp core.jar com.ldbc.driver.Client 
--db com.ldbc.driver.workloads.simple.db.BasicDb 
--P workloads/simple/simpleworkload.properties 
+-db com.mythical.BasicDb 
+-w com.workloads.imaginary.BasicWorkload
+-oc 1000
+-rf basic_workload_results.json
 -P workloads/ldbc_driver_default.properties
 ```
 Units
