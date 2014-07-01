@@ -148,7 +148,7 @@ Then using `client` the operation is processed (e.g., by sending a query to a re
 
 Finally, `ReadOperationHandler` returns the result, which is an `Integer` (remember, `ReadOperation extends Operation<Integer>`). This is done via a convenience method provided by `Operation`, `Operation.buildResult(int resultCode, RESULT_TYPE result)`. 
 
-Note, `resultCode` is an optional parameter. Its sole purpose to be used as a debugging aid. See the [Running a benchmark](Running a Benchmark) section for more details.            
+Note, `resultCode` is an optional parameter. Its sole purpose to be used as a debugging aid. See the [Reading Benchmark Results](Reading Benchmark Results) section for more details.            
 
 ##### Db
 When extending `Db` three methods must be implemented: `onInit(Map<String, String> properties)`, `onCleanup()`, and `DbConnectionState getConnectionState()`.
