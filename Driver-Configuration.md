@@ -25,11 +25,7 @@ If parameter is set database validation is enabled, i.e., driver will check if t
 * `operationcount`: **long**. Specifies the number of operations to generate during benchmark execution
 * `workload`: **string**. Specifies the `Workload` implementation to use. The value of this parameter should be the fully qualified class name of the `Workload` subclass, e.g., `com.workloads.imaginary.BasicWorkload`
 * `database`: **string**. Specifies the `Db` implementation to use. Fully qualified class name of the 'Db' subclass, e.g., `com.mythical.BasicDb`
-
-# sleep duration (ms) injected into busy wait loops (to reduce CPU consumption)
-# LONG (milliseconds)
-spinnerwaitduration=10
-
+* `spinnerwaitduration`: **long** (milliseconds). The driver is designed in such a way that it blocks as little as possible. For example, when waiting for the scheduled start time of the next operation to execute it will repeatedly poll the current time, rather than sleeping. The rational for this is discussed in [Importance of Adhering to the Workload Definition](Importance of Adhering to the Workload Definition). A side-effect of this approach is high CPU load, which can be an issue if (for some reason) you choose to run the driver on the same machine as the database under test. To address this issue (i.e., reduce CPU consumption), `spinnerwaitduration` allows for a sleep (`Thread.sleep(milliseconds)`) duration to be injected into the busy-wait loops. Note, if `spinnerwaitduration=0` no sleep will be injected.
 
 #### Advanced
 
