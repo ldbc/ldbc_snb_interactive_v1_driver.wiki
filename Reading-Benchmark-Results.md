@@ -1,4 +1,21 @@
 **TODO**
+
+Units
+
+Start Time
+
+Finish Time
+
+Total Run Time
+
+Total Operation Count
+
+Per Operation Type
+* Operation Count
+* Latency Stats (min, max, mean, percentiles)
+* Start Time Delay Stats (min, max, mean, percentiles)
+* Result Code Stats (min, max, mean, percentiles) `Operation.buildResult(int resultCode, RESULT_TYPE result)` [Implementing a Database Connector](Implementing a Database Connector)
+
 ```
 	{
 	  "unit": "MILLISECONDS",
