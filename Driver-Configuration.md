@@ -8,7 +8,8 @@ During driver initialization they are passed to `Workload` implementations via `
 
 ### Parameter meanings
 
-Some parameters control complex internal mechanisms within the driver, and therefore should not be changed without an understanding of these mechanisms. A discussion of those, more complex, parameters is beyond the scope of this page, but will be added in future.
+First of all, some parameters control complex internal mechanisms within the driver, and therefore should not be changed without a solid understanding of why these mechanisms exist and how they operate. 
+A discussion of those, more complex, parameters is out of scope here, but will be added in future in pages like [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution).
 
 For explanations of the more common parameters, please refer to the following list:
 * `status`: if `true`, the driver will print a status update to the console every few seconds, during benchmark execution
