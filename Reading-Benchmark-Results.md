@@ -30,16 +30,20 @@ Per operation type metrics drill deeper into how the system under test performed
 
 ### Per Operation Type Metrics
 
-For every operation type three metric types are reported: _Execution Latency_, _Start Time Delay_, and _Result Code_.
+For every operation type three metric types are reported: _Run Time, _Start Time Delay_, and _Result Code_.
 
-* Operation Count
-* Latency Stats (min, max, mean, percentiles)
-* Start Time Delay Stats (min, max, mean, percentiles)
-* Result Code Stats (min, max, mean, percentiles) `Operation.buildResult(int resultCode, RESULT_TYPE result)` [Implementing a Database Connector](Implementing a Database Connector)
+**Run Time** is a report of the latency that each operation type took to execute. The statistics reported are: mean, minimum, maximum, and various percentiles.
+
+**Execution Latency** is a measure of how close to scheduled start time the operations of this type were executed. See [Introduction](Introduction) and [Importance of Adhering to the Workload Definition](Importance of Adhering to the Workload Definition) for more information.
+This is not an indicator of database performance, but can be useful when configuring and provisioning the benchmarking environment.
+
+**Result Code** refers to the integer result code component of the result returned by `OperationHandler` instances, i.e., the `int resultCode` from `Operation.buildResult(int resultCode, RESULT_TYPE result)` (see [Implementing a Database Connector](Implementing a Database Connector)).
+The reported result is a count of the number of times each `resultCode` was returned.
+This is not an indicator of database performance, nor is `resultCode` used during database validation. It is simply there as a development/debugging aid, e.g., for returning: error codes, number of rows returned by given operation types, etc.
 
 ## Output Format
 
-words
+Results are exported as json format, as shown in the example results file below.
 
 ```
 	{
