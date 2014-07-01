@@ -1,10 +1,8 @@
-Once the necessary classes (`Workload`, `Db`, `OperationHandler`, `DbConnectionState`) have been implemented and configuration parameters have been selected the benchmark can be run.
+Once the necessary classes (`Workload`, `Db`, `OperationHandler`, `DbConnectionState`) have been implemented,
+`Workload` and `Db` implementations have been validated, and configuration parameters have been selected, the benchmark can be run.
 
 As explained in [Driver configuration](Driver Configuration), the driver can be configured both via commandline arguments and from configuration files. 
-When passing parameters in via configuration file all parameters are set using the same `parameter_name=parameter_value` notation.
-However, when passing parameters in via commandline there is a distinction between core driver parameters and other, user-defined parameters.
-
-All core driver parameters have their own commandline argument names, while any `Workload`-/`Db`-specific parameters must be passed in using the `-p parameter_name=parameter_value` notation.
+Likely, as explained in [Implementing a Database Connector](Implementing a Database Connector) and [Implementing a Workload](Implementing a Workload), although all core driver parameters have their own predefined argument names, parameters passed to `Workload` and `Db` implementations do not. As such, when passing those in from commandline it is necessary to use the `-p name|value` notation.
 
 The general pattern for running a benchmark using the driver is as follows:
 
