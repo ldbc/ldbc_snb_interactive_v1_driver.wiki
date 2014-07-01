@@ -42,6 +42,7 @@ Finally, to validate our database connector (`BasicDb`) we run the driver with t
 ``` console
 java -cp target/core-0.2-SNAPSHOT.jar com.ldbc.driver.Client 
 -db com.mythical.BasicDb
+-w com.workloads.imaginary.BasicWorkload
 -vdb workloads/imaginary/validation_parameters.csv
 -P workloads/imaginary/imaginary_workload.properties 
 -P workloads/ldbc_driver_default.properties
