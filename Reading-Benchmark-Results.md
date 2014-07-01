@@ -1,6 +1,6 @@
-asdfsa
+Upon benchmark completion the driver will output results to the console and, if it was configured to do so (e.g., with the `-rf` parameter), to a .json file.
 
-`-rf basic_workload_results.json`
+Assume we run a benchmark from commandline as below:
 
 ``` console
 java -cp core.jar com.ldbc.driver.Client 
@@ -10,6 +10,9 @@ java -cp core.jar com.ldbc.driver.Client
 -rf basic_workload_results.json
 -P workloads/ldbc_driver_default.properties
 ```
+
+The output from this run would be written to console out, and additionally to _basic_workload_results.json_.
+
 Units
 
 Start Time
