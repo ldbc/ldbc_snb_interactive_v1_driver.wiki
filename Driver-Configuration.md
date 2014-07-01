@@ -26,35 +26,23 @@ If parameter is set database validation is enabled, i.e., driver will check if t
 * `workload`: **string**. Specifies the `Workload` implementation to use. The value of this parameter should be the fully qualified class name of the `Workload` subclass, e.g., `com.workloads.imaginary.BasicWorkload`
 * `database`: **string**. Specifies the `Db` implementation to use. Fully qualified class name of the 'Db' subclass, e.g., `com.mythical.BasicDb`
 
+# sleep duration (ms) injected into busy wait loops (to reduce CPU consumption)
+# LONG (milliseconds)
+spinnerwaitduration=10
+
+
 #### Advanced
 
 * `toleratedexecutiondelay`: **long** (milliseconds). As mentioned in [Core concepts](Core Concepts), every `Operation` instance has a scheduled start time, the time at which the driver will schedule its corresponding `OperationHandler` instance for execution. However, if the driver is not able to schedule an `Operation` within some duration after the scheduled start time it will terminate the benchmark run. This duration is specified by `toleratedexecutiondelay`, in milliseconds. See [Importance of Adhering to the Workload Definition](Importance of Adhering to the Workload Definition) for a more thorough discussion
 * `timecompressionratio`: **double**. As covered in various sections (including [Introduction](Introduction)), the driver executes a stream of _operations_, and schedules those executions according to the scheduled start times of those operations. As will be made clear in [Importance of Adhering to the Workload Definition](Importance of Adhering to the Workload Definition), the generated load is not a function of the environment used to run the driver, nor is it controlled by the system under test. Therefore, to generate a more or less demanding workload from the same workload definition (same operation mix, same operation parameters, same ordering, etc.) the driver provides a mechanism for _compressing_/_stretching_ an operation stream such that the intervals between operations is increased or decreased, proportionately for the entire stream.
 For example, a value of 2.0 means the benchmark will run 2x slower/longer, 0.1 will run 10x faster/shorter, and 1.0 (default) will leave the benchmark unchanged.
 IMPORTANT: this compression ratio will also be applied to `gctdeltaduration` (see [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution)).
-
-# minimum duration that separates any two dependent operations in the workload
-# e.g. if minimum duration between any pair of dependent operations is 100ms, gctdeltaduration can be at most 100
-# IMPORTANT: the value set here assumes a timecompressionratio of '1.0'
-#            timecompressionratio will be applied to this configured value
-#            e.g. if config has gctdeltaduration=100 & timecompressionratio=2.0, driver will set gctdeltaduration to 200
-#            if you change timecompressionratio change gctdeltaduration proportionately
-# LONG (milliseconds)
-gctdeltaduration=1800000
-
-# NOT USED AT PRESENT - reserved for distributed driver mode
-# specifies the addresses of other driver processes, so they can find each other
-# LIST (e.g., peer1|peer2|peer3)
-peeridentifiers=
-
-# generate validation parameters file for validating correctness of database implementations
-# parameter values specify: (1) where to create the validation parameters file (2) how many validation parameters to generate
-# STRING|INTEGER (e.g., validation_parameters.csv|1000)
-# createvalidationparameters=
-
-# sleep duration (ms) injected into busy wait loops (to reduce CPU consumption)
-# LONG (milliseconds)
-spinnerwaitduration=10
+* `gctdeltaduration`: **long** (milliseconds). Minimum duration that separates any two dependent operations in the workload. For example, if a workload definition guarantees that the minimum duration between any pair of dependent operations is 100ms, `gctdeltaduration` can be at most 100. This parameter is used by a number of runtime components, enabling the driver to schedule operations in parallel while maintaining their ordering constraints.
+IMPORTANT: The value set here assumes `timecompressionratio=1.0`.
+See [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution) and [Implementing a Workload](Implementing a Workload) for more details.
+* `peeridentifiers`: **string[]**. NOT USED AT PRESENT - reserved for distributed driver mode.
+Specifies the addresses of other driver processes.
+* `createvalidationparameters`: **(string,integer)**. Controls the generation of validation parameters for validating the correctness of database connector implementations. The parameter value is a 2-tuple, where the first entry specifies where to create the validation parameters file and the second specifies how many validation parameters to generate, e.g., `workloads/imaginary/basicworkload/validation_parameters.csv|1000`
 
 ### Passing parameters to the driver
 
