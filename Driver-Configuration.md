@@ -4,7 +4,7 @@ These parameters have special meaning for the driver itself, they have reserved 
 * **User-defined parameters**: 
 These parameters have no special meaning to, nor are they recognized by, the driver.
 Their names and expected values/formats are defined by the authors of `Workload` and `Db` implementations.
-During driver initialization they are passed to `Workload` implementations via `Workload.onInit(Map<String, String> params)` for more details refer to [Implementing a Workload](Implementing a Workload) and to `Db` implementations via `Db.onInit(Map<String, String> params)` (for more details refer to [Implementing a Database Connector](Implementing a Database Connector)).
+During driver initialization they are passed to `Workload` implementations via `Workload.onInit(Map<String, String> params)` (for more details refer to [Implementing a Workload](Implementing a Workload)) and to `Db` implementations via `Db.onInit(Map<String, String> params)` (for more details refer to [Implementing a Database Connector](Implementing a Database Connector)).
 
 #### Passing parameters to the driver
 
