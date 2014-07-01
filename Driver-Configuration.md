@@ -12,7 +12,7 @@ First of all, some parameters control complex internal mechanisms within the dri
 Although all parameters will be listed below, a discussion of the more complex settings is out of scope here. 
 More thorough explanations will be added later, in pages like [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution).
 
-#### Common parameters
+#### Common
 
 * `status`: **boolean**. If `true`, the driver will print a status update to the console every few seconds, during benchmark execution
 * `threadcount`: **integer**. Size of thread pool to use for execution `OperationHandler` instances
@@ -26,18 +26,12 @@ If parameter is set database validation is enabled, i.e., driver will check if t
 * `workload`: **string**. Specifies the `Workload` implementation to use. The value of this parameter should be the fully qualified class name of the `Workload` subclass, e.g., `com.workloads.imaginary.BasicWorkload`
 * `database`: **string**. Specifies the `Db` implementation to use. Fully qualified class name of the 'Db' subclass, e.g., `com.mythical.BasicDb`
 
-#### Advanced parameters
+#### Advanced
 
 * `toleratedexecutiondelay`: **long** (milliseconds). As mentioned in [Core concepts](Core Concepts), every `Operation` instance has a scheduled start time, the time at which the driver will schedule its corresponding `OperationHandler` instance for execution. However, if the driver is not able to schedule an `Operation` within some duration after the scheduled start time it will terminate the benchmark run. This duration is specified by `toleratedexecutiondelay`, in milliseconds. See [Importance of Adhering to the Workload Definition](Importance of Adhering to the Workload Definition) for a more thorough discussion
-* `timecompressionratio`: **double**.
-
-
-
-# used to 'compress'/'stretch' durations between operation start times to increase/decrease benchmark load
-# e.g. 2.0 = run benchmark 2x slower, 0.1 = run benchmark 10x faster
-# IMPORTANT: also applied to gctdeltaduration, i.e., gctdeltaduration value will be compressed/stretched too
-# DOUBLE
-timecompressionratio=1.0
+* `timecompressionratio`: **double**. As covered in various sections (including [Introduction](Introduction)), the driver executes a stream of _operations_, and schedules those executions according to the scheduled start times of those operations. As will be made clear in [Importance of Adhering to the Workload Definition](Importance of Adhering to the Workload Definition), the generated load is not a function of the environment used to run the driver, nor is it controlled by the system under test. Therefore, to generate a more or less demanding workload from the same workload definition (same operation mix, same operation parameters, same ordering, etc.) the driver provides a mechanism for _compressing_/_stretching_ an operation stream such that the intervals between operations is increased or decreased, proportionately for the entire stream.
+For example, a value of 2.0 means the benchmark will run 2x slower/longer, 0.1 will run 10x faster/shorter, and 1.0 (default) will leave the benchmark unchanged.
+IMPORTANT: this compression ratio will also be applied to `gctdeltaduration` (see [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution)).
 
 # minimum duration that separates any two dependent operations in the workload
 # e.g. if minimum duration between any pair of dependent operations is 100ms, gctdeltaduration can be at most 100
