@@ -1,14 +1,10 @@
-There are three groups of configuration parameters:
-* **Core driver parameters**: 
-These parameters have special meaning for the driver itself, they are explained below.
-* **Workload-specific parameters**: 
+There are two groups of configuration parameters:
+* **Core parameters**: 
+These parameters have special meaning for the driver itself, they have reserved names and explained individually below.
+* **User-defined parameters**: 
 These parameters have no special meaning to, nor are they recognized by, the driver.
-Their names and expected values/formats are defined by the author of the `Workload` implementation,
-and they will be passed to their implementation via the `Workload.onInit(Map<String, String> properties)` method.
-* **Database-specific parameters**: 
-These parameters have no special meaning to, nor are they recognized by, the driver.
-Their names and expected values/formats are defined by the author of the `Db` implementation,
-and they will be passed to their implementation via the `Db.onInit(Map<String, String> properties)` method.
+Their names and expected values/formats are defined by the authors of `Workload` and `Db` implementations.
+During driver initialization they are passed to `Workload` implementations via `Workload.onInit(Map<String, String> params)` for more details refer to [Implementing a Workload](Implementing a Workload) and to `Db` implementations via `Db.onInit(Map<String, String> params)` (for more details refer to [Implementing a Database Connector](Implementing a Database Connector)).
 
 #### Passing parameters to the driver
 
