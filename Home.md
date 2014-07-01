@@ -15,7 +15,7 @@ To learn more about the driver, refer to the following sections:
 * [Introduction](Introduction)
 * [Implementing a database connector for an existing workload](Implementing a Database Connector)
 * [Validating the correctness of a database connector implementation](Validating a Database Connector)
-* [Driver configuration](Driver Configuration) **[TODO: extend]**
+* [Driver configuration](Driver Configuration)
 * [Running a benchmark](Running a Benchmark)
 * [Making sense of the benchmark results report](Reading Benchmark Results) **[TODO: first draft]**
 * [Troubleshooting & FAQ](Troubleshooting) **[TODO: first draft]**
