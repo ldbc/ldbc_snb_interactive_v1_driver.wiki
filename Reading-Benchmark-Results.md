@@ -14,28 +14,30 @@ java -cp core.jar com.ldbc.driver.Client
 The output from this run would be written to console out, and additionally to _basic_workload_results.json_.
 Let's now look at the metrics the driver actually measures, and the format in which it reports those metrics.
 
-### Result Metrics
+## Result Metrics
 
 Two 'levels' of metrics are reported by the driver, _summary_ and _per-operation type_.
 Summary metrics are measures that have been aggregated across an entire benchmark run, they are very simple.
 Per operation type metrics drill deeper into how the system under test performed, and the results are grouped by operation type. See below for more explanations of each:
 
-#### Summary Metrics
+### Summary Metrics
+
 * **Units**: Time units that latencies were measured in
 * **Start Time**: Start time (wall clock time) of first operation in workload
 * **Finish Time**: Time at which the last operation execution completed
 * **Total Run Time**: Duration between _Start Time_ and _Finish Time_
 * **Total Operation Count**: Number of operations that were executed during the benchmark run
 
-#### Per Operation Type Metrics
+### Per Operation Type Metrics
 
-Per Operation Type
+For every operation type three metric types are reported: _Execution Latency_, _Start Time Delay_, and _Result Code_.
+
 * Operation Count
 * Latency Stats (min, max, mean, percentiles)
 * Start Time Delay Stats (min, max, mean, percentiles)
 * Result Code Stats (min, max, mean, percentiles) `Operation.buildResult(int resultCode, RESULT_TYPE result)` [Implementing a Database Connector](Implementing a Database Connector)
 
-### Output Format
+## Output Format
 
 words
 
