@@ -16,11 +16,13 @@ Let's now look at the metrics the driver actually measures, and the format in wh
 
 ### Result Metrics
 
-words
+Two 'levels' of metrics are reported by the driver, _summary_ and _per-operation type_.
+Summary metrics are measures that have been aggregated across an entire benchmark run, they are very simple.
+Per operation type metrics drill deeper into how the system under test performed, and the results are grouped by operation type. See below for more explanations of each:
 
-### Output Format
+#### one
 
-words
+##### two
 
 Units
 
@@ -37,6 +39,10 @@ Per Operation Type
 * Latency Stats (min, max, mean, percentiles)
 * Start Time Delay Stats (min, max, mean, percentiles)
 * Result Code Stats (min, max, mean, percentiles) `Operation.buildResult(int resultCode, RESULT_TYPE result)` [Implementing a Database Connector](Implementing a Database Connector)
+
+### Output Format
+
+words
 
 ```
 	{
