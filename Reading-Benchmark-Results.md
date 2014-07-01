@@ -12,6 +12,15 @@ java -cp core.jar com.ldbc.driver.Client
 ```
 
 The output from this run would be written to console out, and additionally to _basic_workload_results.json_.
+Let's now look at the metrics the driver actually measures, and the format in which it reports those metrics.
+
+### Result Metrics
+
+words
+
+### Output Format
+
+words
 
 Units
 
