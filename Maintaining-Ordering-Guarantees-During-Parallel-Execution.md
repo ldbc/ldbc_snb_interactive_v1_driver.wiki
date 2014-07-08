@@ -45,6 +45,36 @@ As various terms will be introduced throughout the following sections, having on
 
 ## Tracking dependencies
 
+Consider that every operation in a workload belongs to none, one, or both of the following sets: 
+
+* `Dependencies`: operations in this set introduce dependencies in the workload. That is, for every operation in this set there exists at least one other operation (in `Dependents`) that can not be executed until this operation has been processed
+* `Dependents` : operations in this set are dependent on at least one other operation (in `Dependencies`) in the workload
+
+As mentioned, the driver uses operation time stamps (`Due Times`) to ensure that dependencies are maintained.
+Basically, it keeps track of the latest point in time (for a given workload) behind which every operation has completed. 
+That is, every operation (i.e., dependency) with a `Due Time` lower than this time is guaranteed to have completed execution.
+It does this by maintaining a distributed, monotonically increasing variable called `Global Completion Time` (`GCT`).
+
+Logically, every time the driver (via a database connector) begins execution of an operation from `Dependencies` that operation is added to `Initiated Operations`: the set of operations that have started executing but not yet finished.
+Then, upon completion, the operation is removed from `Initiated Operations` and added to `Completed Operations`: the set of operations that have started and finished executing.
+Using these sets, each driver process maintains its own view of `GCT` in the following way.
+Local progress is monitored and managed using a variable called `Local Completion Time` (`LCT`): the point in time behind which there are no uncompleted operations, i.e., no operation in `Initiated Operations` has a lower `Due Time` and no operation in `Completed Operations` has a higher `Due Time`  (see **Definitions** section for specifics). `LCT` is periodically sent to all other driver processes, which all then (locally) set their view of `GCT` to the minimum `LCT` of all driver processes.
+
+At this point the driver has two, of the necessary three (third covered shortly), pieces of information required for knowing when to execute an operation:
+
+* `Due Time`: point in time at which an operation should be executed, assuming all preconditions (e.g., dependencies) have been fulfilled
+* `GCT`: every operation (from `Dependencies`) with a `Due Time` before this point in time has completed execution 
+
+However, with only `GCT` to track dependencies the driver has no way of knowing when it is safe to execute any particular dependent operation.
+Essentially, what `GCT` communicates is that _all_ dependencies/operations up to a given point in time have completed, but whether or not the dependencies for any particular operation are within these completed operations is unknown.
+This means the driver would have to wait until `GCT` has passed the `Due Time` of an operation before that operation could be safely executed, which would result in the undesirable outcome of every operation missing its `Due Time`.
+
+The required information is which particular operation in `Dependencies` does any given operation in `Dependents` depend on. More specifically, the `Due Time` of this dependency/operation. This is referred to as `Dependent Time`:
+
+* `Dependent Time`: in addition to `Due Time`, every operation in `Dependents` also has (read: must have) a `Dependent Time`, which corresponds to the `Due Time` of the operation that it depends on. Once `GCT` has advanced to the `Dependent Time` of some operation that operation is safe to execute, i.e., the operations it depends on have all completed executing
+
+Using these three mechanisms (`Due Time`, `GCT`, and `Dependent Time`) the driver is able to track dependencies and execute operations while ensuring that their dependencies have been satisfied beforehand. 
+
 ## Scalability in the presence of dependencies
 
 ## Workload Execution - Putting it all together
