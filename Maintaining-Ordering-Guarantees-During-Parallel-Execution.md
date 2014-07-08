@@ -77,6 +77,9 @@ Using these three mechanisms (`Due Time`, `GCT`, and `Dependent Time`) the drive
 
 ## Scalability in the presence of dependencies
 
+The mechanisms introduced in **Tracking dependencies** guaranty that dependency constraints are not violated, but in doing so they introduce (unavoidable) communication/synchronization between driver processes.
+To minimize the negative effects, that driver synchronization could have on performance and scalability, an additional operation `Execution Mode` was introduced (for more on `Execution Modes` see **Workload Execution - Putting it all together**): `Windowed Execution`, more formally referred to as `Partially Synchronous Execution`.
+
 ## Workload Execution - Putting it all together
 
 #### Dependency Modes
