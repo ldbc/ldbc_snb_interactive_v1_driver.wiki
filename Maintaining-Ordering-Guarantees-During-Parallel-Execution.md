@@ -15,29 +15,33 @@ The following sections summarize the approaches used in the driver to deal with 
 
 As various terms will be introduced throughout the following sections, having one place that contains definitions for these terms is beneficial. That is the purpose of this section. Note, it is not necessary to understand them all at this stage, simply refer back to the list below when necessary.
 
-* `Driver`: distributed, parallel workload generating software
- * `Driver Coordinator`: single, centralized, coordinating driver process. Responsible for coordinating the, potentially multiple, driver workers
- * `Driver Worker`: many distributed driver worker processes may exist. Responsible for executing the benchmark workload, i.e., sending queries to the System Under Test (SUT)
-* `Operation`: read and/or write 
-* `Due Time (DueT)`: point in simulation time at which an operation should be executed
-* `Dependent Time (DepT)`: in addition to `Due Time`, every operation in `Dependents` also has a `Dependent Time`, which corresponds to the `Due Time` of the operation that it depends on. Once `GCT` has advanced to the `Dependent Time` of some operation that operation is safe to execute, i.e., the operations it depends on have all completed executing
-* `Operation Stream`: sequence of operations ordered by `Due Time` (dependent operations must separated by at least `SafeT`)
-* `Initiated Operations`: operations that have started executing but not yet finished
-* `Completed Operations`: operations that have finished executing
-* `Local Completion Time` (`LCT`): (per driver process) point in simulation time behind which there are no uncompleted operations
+* **Driver**: distributed, parallel workload generating software
+ * **Driver Coordinator: single, centralized, coordinating driver process. Responsible for coordinating the, potentially multiple, driver workers
+ * **Driver Worker**: many distributed driver worker processes may exist. Responsible for executing the benchmark workload, i.e., sending queries to the System Under Test (SUT)
+* **Operation**: read and/or write 
+* **Due Time** (**DueT**): point in simulation time at which an operation should be executed
+* **Dependent Time** (**DepT**): in addition to `Due Time`, every operation in `Dependents` also has a `Dependent Time`, which corresponds to the `Due Time` of the operation that it depends on. Once `GCT` has advanced to the `Dependent Time` of some operation that operation is safe to execute, i.e., the operations it depends on have all completed executing
+* **Operation Stream**: sequence of operations ordered by `Due Time` (dependent operations must separated by at least `SafeT`)
+* **Initiated Operations**: operations that have started executing but not yet finished
+* **Completed Operations**: operations that have finished executing
+* **Local Completion Time** (**LCT**): (per driver process) point in simulation time behind which there are no uncompleted operations
  * `Completion Time = min( min(Initiated Operations), max(Completed Operations) )`
-* `Global Completion Time` (`GCT`): minimum completion time of all drivers
+* **Global Completion Time** (**GCT**): minimum completion time of all drivers
  * `Global Completion Time = min(Completion Time)`
-* `Safe Time` (`SafeT`): time duration used in _Windowed Execution_
+* **Safe Time** (**SafeT**): time duration used in _Windowed Execution_
  * when two operations have a necessary order in time (i.e., dependency) there is at least a _SafeT_ interval between them
  * the minimum time between any two consecutive `Dependencies` operations
-* `Execution Window` (`Window`): a timespan within which all operations can be safely executed
+* **Execution Window** (**Window**): a timespan within which all operations can be safely executed
  * All operations satisfying `window.startTime <= operation.DueT <= window.endTime` may be executed
  * Within a window no restrictions on operation ordering or operation execution time are enforced, scheduling is non-deterministic within a window
  * To ensure that execution order respects dependencies between operations, window duration is bounded by `SafeT`, such that: `0 <= window.duration <= SafeT`
  * Window duration is fixed, per operation stream; this is to simplify scheduling and make benchmark runs repeatable
  * All operations within a window must initiate and complete between window start and end times: 
 `window.startTime <= operation.initiate <= window.endTime && window.startTime <= operation.complete <= window.endTime`
+* **Dependencies**: operations in this set introduce dependencies in the workload. That is, for every operation in this set there exists at least one other operation (in `Dependents`) that can not be executed until this operation has been processed
+* **Dependents**: operations in this set are dependent on at least one other operation (in `Dependencies`) in the workload
+* **Dependency Mode**: defines dependencies, constraints on operation execution order
+* **Execution Mode**: defines how the runtime should execute operations of a given type
 
 ## Tracking dependencies
 
