@@ -16,7 +16,7 @@ The following sections summarize the approaches used in the driver to deal with 
 As various terms will be introduced throughout the following sections, having one place that contains definitions for these terms is beneficial. That is the purpose of this section. Note, it is not necessary to understand them all at this stage, simply refer back to the list below when necessary.
 
 * **Driver**: distributed, parallel workload generating software
- * **Driver Coordinator: single, centralized, coordinating driver process. Responsible for coordinating the, potentially multiple, driver workers
+ * **Driver Coordinator**: single, centralized, coordinating driver process. Responsible for coordinating the, potentially multiple, driver workers
  * **Driver Worker**: many distributed driver worker processes may exist. Responsible for executing the benchmark workload, i.e., sending queries to the System Under Test (SUT)
 * **Operation**: read and/or write 
 * **Due Time** (**DueT**): point in simulation time at which an operation should be executed
