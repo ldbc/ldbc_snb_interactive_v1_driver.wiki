@@ -162,13 +162,36 @@ During workload execution, operations from each of these streams are treated as 
 
 * **Asynchronous**: operations are executed individually, when their `Due Time` arrives
  * **Motivation**: This is the default execution mode, it executes operations as true to the workload definition as possible.
-    * **Re-scheduling Before Execution**
-        * None: operation.DueT not modified by scheduler
-    * **Execute When**
-        * time >= operation.DueT (&& GCT >= operation.DepT)
-    * **Max Concurrent Executions**
-        * unbounded
-    * **Max Execution Time**
-        * unbounded
-    * **Failure**
-        * operation execution starts later than: operation.DueT + Tolerated Delay
+ * **Re-scheduling Before Execution**
+     * None: operation.DueT not modified by scheduler
+ * **Execute When**
+     * time >= operation.DueT (&& GCT >= operation.DepT)
+ * **Max Concurrent Executions**
+     * unbounded
+ * **Max Execution Time**
+     * unbounded
+ * **Failure**
+     * operation execution starts later than: operation.DueT + Tolerated Delay
+* **Synchronous**: operations are executed individually, sequentially, in blocking manner
+ * **Motivation**: Some dependencies are difficult to capture efficiently with `SafeT` and `GCT` alone. 
+For example, social applications often support conversations via posts and likes, where likes depend on the existence of posts. 
+Furthermore, posts and likes also depend on the existence of the users that make them.
+However, users are created at a lower frequency than posts and likes, and it can be assumed they do not immediately start creating content.
+As such, a reasonably long `SafeT` can be used between the creation of a user and the first time that user creates posts or likes.
+Conversely, posts are often replied to and/or liked soon after their creation, meaning a short `SafeT` would be necessary to maintain the ordering dependency.
+Consequently, maintaining the dependencies related to conversations would require a short `SafeT`, and hence a small window.
+This results in windows containing fewer operations, leading to less potential for parallelism within windows, less freedom in scheduling, more synchronization, and greater likelihood of bursty behavior - all negative things.
+
+        The alternative offered by `Synchronous Execution` is that, when practical, operations of certain types can be partitioned (e.g. posts and likes could be partitioned by the forum/wall in which they appear), and partitions assigned to driver processes.
+Using the social application example from above, if all posts and likes were partitioned by forum the driver process that executes the operations from any partition could simply execute them sequentially. Then the only dependency to maintain would be on user operations, reducing synchronization dramatically, and parallelism could still be achieve as each partition would be executed independently, in parallel, by a different driver process.
+ * **Re-scheduling Before Execution**
+    * **None**: operation.DueT not modified by scheduler
+ * **Execute When**
+    * time >= operation.DueT && previousOperation.completed == true (&& GCT >= operation.DepT)
+ * **Max Concurrent Execution**
+    * 1
+ * **Max Execution Time**
+    * nextOperation.DueT - operation.DueT
+ * **Failure**
+    * operation execution starts later than: operation.DueT + Tolerated Delay
+    * E.g., if previousOperation did not complete in time, forcing current operation to wait for longer than toleratedDelay
