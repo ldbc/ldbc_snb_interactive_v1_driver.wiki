@@ -163,15 +163,15 @@ During workload execution, operations from each of these streams are treated as 
 * **Asynchronous**: operations are executed individually, when their `Due Time` arrives
  * **Motivation**: This is the default execution mode, it executes operations as true to the workload definition as possible.
  * **Re-scheduling Before Execution**
-     * None: operation.DueT not modified by scheduler
+     * None: `operation.DueT` not modified by scheduler
  * **Execute When**
-     * time >= operation.DueT (&& GCT >= operation.DepT)
+     * `time >= operation.DueT (&& GCT >= operation.DepT)`
  * **Max Concurrent Executions**
      * unbounded
  * **Max Execution Time**
      * unbounded
  * **Failure**
-     * operation execution starts later than: operation.DueT + Tolerated Delay
+     * operation execution starts later than: `operation.DueT + ToleratedDelay`
 * **Synchronous**: operations are executed individually, sequentially, in blocking manner
  * **Motivation**: Some dependencies are difficult to capture efficiently with `SafeT` and `GCT` alone. 
 For example, social applications often support conversations via posts and likes, where likes depend on the existence of posts. 
@@ -187,11 +187,11 @@ Using the social application example from above, if all posts and likes were par
  * **Re-scheduling Before Execution**
     * **None**: operation.DueT not modified by scheduler
  * **Execute When**
-    * time >= operation.DueT && previousOperation.completed == true (&& GCT >= operation.DepT)
+    * `time >= operation.DueT && previousOperation.completed == true (&& GCT >= operation.DepT)`
  * **Max Concurrent Execution**
     * 1
  * **Max Execution Time**
-    * nextOperation.DueT - operation.DueT
+    * `nextOperation.DueT - operation.DueT`
  * **Failure**
-    * operation execution starts later than: operation.DueT + Tolerated Delay
-    * E.g., if previousOperation did not complete in time, forcing current operation to wait for longer than toleratedDelay
+    * operation execution starts later than: `operation.DueT + ToleratedDelay`
+    * E.g., if previousOperation did not complete in time, forcing current operation to wait for longer than `ToleratedDelay`
