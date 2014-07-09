@@ -102,8 +102,7 @@ As with any system, there are tradeoffs to this design, particularly regarding W
 * Another tradeoff is that between 'resolution' and performance and scalability. Increasing * Window.duration reduces communication and synchronization but also reduces the 'resolution' at which the workload definition is followed. That is, the generated workload becomes less like the workload definition. However, as this is both bounded and configurable, it is not a major concern. Again, refer to for an illustration
 * Despite sacrificing some repeatability, the results of operations do not change. That is, because no dependency-altering operations occur during the execution of a `Window`, the results for all queries should be equivalent between two executions of the same workload, there is no effect on the expected result for any given operation
 
-[[docs/window_scheduling.png]]
-![](docs/window_scheduling.png)
+![](https://raw.githubusercontent.com/ldbc/ldbc_driver/master/docs/window_scheduling.png)
 
 ## Workload Execution - Putting it all together
 
