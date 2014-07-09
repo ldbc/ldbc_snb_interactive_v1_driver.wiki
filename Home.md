@@ -5,7 +5,7 @@ To learn more about the driver, refer to the following sections:
 
 ### Concepts
 * [Importance of Adhering to the Workload Definition](Importance of Adhering to the Workload Definition) **[TODO: first draft]**
-* [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution) **[TODO: first draft]**
+* [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution)
 * [Distributed Execution](Distributed Execution)  **[TODO: first draft]**
 
 ### Practical
