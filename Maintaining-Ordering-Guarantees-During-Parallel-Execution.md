@@ -1,4 +1,4 @@
-## Background
+### Background
 
 The driver generates a stream of operations (e.g. create user, create post, create comment, etc.) and then executes them using the provided database connector.
 To be capable of generating heavier loads, it executes the operations from this stream in parallel.
@@ -11,7 +11,7 @@ Furthermore, it is equally important that no unwanted bursty behavior introduced
 
 The following sections summarize the approaches used in the driver to deal with these challenges.
 
-## Definitions
+### Definitions
 
 As various terms will be introduced throughout the following sections, having one place that contains definitions for these terms is beneficial. That is the purpose of this section. Note, it is not necessary to understand them all at this stage, simply refer back to the list below when necessary.
 
@@ -43,7 +43,7 @@ As various terms will be introduced throughout the following sections, having on
 * **Dependency Mode**: defines dependencies, constraints on operation execution order
 * **Execution Mode**: defines how the runtime should execute operations of a given type
 
-## Tracking dependencies
+### Tracking dependencies
 
 Consider that every operation in a workload belongs to none, one, or both of the following sets: 
 
@@ -75,7 +75,7 @@ The required information is which particular operation in `Dependencies` does an
 
 Using these three mechanisms (`Due Time`, `GCT`, and `Dependent Time`) the driver is able to track dependencies and execute operations while ensuring that their dependencies have been satisfied beforehand. 
 
-## Scalability in the presence of dependencies
+### Scalability in the presence of dependencies
 
 The mechanisms introduced in **Tracking dependencies** guaranty that dependency constraints are not violated, but in doing so they introduce (unavoidable) communication/synchronization between driver processes.
 To minimize the negative effects, that driver synchronization could have on performance and scalability, an additional operation `Execution Mode` was introduced (for more on `Execution Modes` see **Workload Execution - Putting it all together**): `Windowed Execution`, more formally referred to as `Partially Synchronous Execution`.
@@ -104,7 +104,11 @@ As with any system, there are tradeoffs to this design, particularly regarding W
 
 ![](https://raw.githubusercontent.com/ldbc/ldbc_driver/master/docs/window_scheduling.png)
 
-## Workload Execution - Putting it all together
+### Workload Execution - Putting it all together
+
+Using the information and mechanisms introduced in previous sections, in addition to a little additional context where necessary, we can now explain precisely how operations are executed.
+Based on the dependencies certain operations have, and on the granularity of parallelism we wish to achieve while executing them, we assign a `Dependency Mode` and an `Execution Mode` to every operation type.
+Using these classifications the driver runtime then knows how each operation should be executed. These modes, as well as what they mean to the driver runtime, are described below.
 
 #### Dependency Modes
 
