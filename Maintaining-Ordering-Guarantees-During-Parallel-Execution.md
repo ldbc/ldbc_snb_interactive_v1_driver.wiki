@@ -195,3 +195,17 @@ Using the social application example from above, if all posts and likes were par
  * **Failure**
     * operation execution starts later than: `operation.DueT + ToleratedDelay`
     * E.g., if previousOperation did not complete in time, forcing current operation to wait for longer than `ToleratedDelay`
+* **Partially Synchronous**: a.k.a _Windowed Execution_ (see **Scalability in the presence of dependencies** for more details), groups of operations from the same time window are executed together
+ * **Motivation**: see **Scalability in the presence of dependencies**
+ * **Re-scheduling Before Execution**
+     * Yes, as long as the following still holds: `window.startTime <= operation.DueT < window.startTime + window.size` 
+     * Operations within a window may be scheduled in any way, as long as they remain in the window from which they originated: `Due Times`, and therefore ordering, may be modified
+ * **Execute When**
+     * `time >= operation.DueT (&& GCT >= operation.DepT)`
+ * **Max Concurrent Execution**
+     * number of operations within window
+ * **Max Execution Time**
+     * `(window.startTime + window.size) - operation.DueT `
+ * **Failure**
+     * operation execution starts later than: `window.startTime + window.duration`
+     * operation execution does not finish by: `window.startTime + window.duration`
