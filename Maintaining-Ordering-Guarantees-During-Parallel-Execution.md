@@ -123,32 +123,32 @@ During workload execution, operations of each type are treated as follows.
  * **Depended On** (_NO_): operations do not introduce dependencies with other operations (i.e., the correct execution of no other operation depends on these operations to have completed executing)
  * **Dependent On** (_NO_): operation execution does not depend on GCT to have advanced sufficiently (i.e., correct execution of these operations does not depend on any other operations to have completed execution)
  * **Before Execution**
-   * -
+    * -
  * **After Execution**
-   * -
+    * -
 * **Read Only** 
  * **Depended On** (_NO_): operations do not introduce dependencies with other operations (i.e., the correct execution of no other operation depends on these operations to have completed executing)
  * **Dependent On** (_YES_): operation execution does depend on GCT to have advanced sufficiently (i.e., correct execution of these operations requires that certain operations have completed execution)
  * **Before Execution**
-   * wait for GCT >= operation.DepT
+    * wait for GCT >= operation.DepT
  * **After Execution**
-   * -
+    * -
 * **Write Only** 
  * **Depended On** (_YES_): operations do introduce dependencies with other operations (i.e., the correct execution of certain other operations requires that these operations to have completed executing, i.e., to advance GCT)
  * **Dependent On** (_NO_): operation execution does not depend on GCT to have advanced sufficiently (i.e., correct execution of these operations does not depend on any other operations to have completed execution)
  * **Before Execution**
-   * add operation to Initiated Operations
+    * add operation to Initiated Operations
  * **After Execution**
-   * remove operation from Initiated Operations
-   * add operation to Completed Operations
+    * remove operation from Initiated Operations
+    * add operation to Completed Operations
 * **Read Write**
  * **Depended On** (_YES_): operations do introduce dependencies with other operations (i.e., the correct execution of certain other operations requires that these operations to have completed executing, i.e., to advance GCT)
  * **Dependent On** (_YES_): operation execution does depend on GCT to have advanced sufficiently (i.e., correct execution of these operations requires that certain operations have completed execution)
  * **Before Execution**
-   * add operation to Initiated Operations
-   * wait for GCT < operation.DepT
+    * add operation to Initiated Operations
+    * wait for GCT < operation.DepT
  * **After Execution**
-   * remove operation from Initiated Operations
-   * add operation to Completed Operations
+    * remove operation from Initiated Operations
+    * add operation to Completed Operations
 
 #### Execution Modes
