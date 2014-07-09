@@ -80,7 +80,30 @@ Using these three mechanisms (`Due Time`, `GCT`, and `Dependent Time`) the drive
 The mechanisms introduced in **Tracking dependencies** guaranty that dependency constraints are not violated, but in doing so they introduce (unavoidable) communication/synchronization between driver processes.
 To minimize the negative effects, that driver synchronization could have on performance and scalability, an additional operation `Execution Mode` was introduced (for more on `Execution Modes` see **Workload Execution - Putting it all together**): `Windowed Execution`, more formally referred to as `Partially Synchronous Execution`.
 
-**EDITING IN PROGRESS...**
+_Windowed Execution_ has two design goals: (a) make the generated load less 'bursty' (2) allow the driver to 'scale', when the driver is given more resources (CPUs, servers, etc.) it is able to generate more load.
+
+In the context of _Windowed Execution_, operations are executed in groups (`Windows`), where operations are grouped according to their `Due Time`.
+Every `Window` has a `Start Time`, a `Duration`, and an `End Time` (i.e., `Window.startTime + Window.duration = window.endTime`), and `Windows` contain only those operations that have a `Due Time` between `Window.startTime` and `Window.endTime`.
+
+Logically, all operations within a `Window` are executed at the same time, some time within the `Window`. No guaranty is made regarding exactly when, or in what order, an operation will execute within its `Window`.
+
+The reasons this approach is possible, and correct, are listed below:
+* Operations belonging to the `Dependencies` set are never executed in this manner - the `Due Times` of `Dependencies` operations are never modified as this would affect how dependencies are tracked
+* The minimum time between any two consecutive `Dependencies` operations is known (e.g., can be calculated by scanning through the workload once), therefore the maximum safe window duration is known (safe in the sense that no dependency-altering operations will occur during this period). This 'safe' duration is referred to as `Safe Time` (`SafeT`)
+* The interval between the `GCT` protocol messages that driver processes exchange is a fraction (e.g., 1/3) of `SafeT`
+* At the time of executing a `Window`, it is guaranteed that only those operations that are safe to execute will appear in the execution window, i.e., due to the frequency at which `GCT` protocol messages are communicated and because `Window.duration` never exceeds `SafeT`, it is guaranteed that no dependency-altering operations will take place during the execution of a window
+
+The advantages of such an execution mode are as follows:
+* Because no guarantees are made regarding time or order of operation execution (within `Window` bounds), there is no need or benefit to communicating `GCT` protocol message more frequency than approximately `Window.duration`, the side effect of this is reduced network traffic
+* By making no guarantees regarding the order of execution the driver is free to reschedule operations (within `Window` bounds). The advantage of this is operations can be rearranged in such a way as to reduce unwanted bursts of load during execution, which could otherwise occur during `GCT` synchronization during demanding workloads. For example, a uniform scheduler may modify operation `Due Times` to be uniformly distributed across the `Window` timespan, to 'smoothen' the load within a `Window`
+
+As with any system, there are tradeoffs to this design, particularly regarding Window.duration:
+* This design trades a small amount of repeatability (bounded repeatability) for performance and scalability. The diagram below illustrates this tradeoff
+* Another tradeoff is that between 'resolution' and performance and scalability. Increasing * Window.duration reduces communication and synchronization but also reduces the 'resolution' at which the workload definition is followed. That is, the generated workload becomes less like the workload definition. However, as this is both bounded and configurable, it is not a major concern. Again, refer to for an illustration
+* Despite sacrificing some repeatability, the results of operations do not change. That is, because no dependency-altering operations occur during the execution of a `Window`, the results for all queries should be equivalent between two executions of the same workload, there is no effect on the expected result for any given operation
+
+[[docs/window_scheduling.png]]
+![](docs/window_scheduling.png)
 
 ## Workload Execution - Putting it all together
 
