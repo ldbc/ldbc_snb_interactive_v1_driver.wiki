@@ -99,8 +99,8 @@ usage: java -cp core-VERSION.jar com.ldbc.driver.Client [-cvp <path|count>] [-db
                                                       correct
    -w,--workload <classname>                          classname of the Workload to use (e.g.
                                                       com.ldbc.driver.workloads.simple.SimpleWorkload)
-   -wd,--windowduraiton <duration>                    duration (ms) an operation handler may miss its
-                                                      scheduled start time by
+   -wd,--windowduraiton <duration>                    duration (ms) of execution window used in 'Windowed
+                                                      Execution' mode
 ```
 
 #### Setting Parameters via Configuration File
