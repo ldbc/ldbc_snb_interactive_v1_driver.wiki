@@ -32,10 +32,6 @@ If parameter is set database validation is enabled, i.e., driver will check if t
 * `toleratedexecutiondelay`: **long** (milliseconds). As mentioned in [Core concepts](Core Concepts), every `Operation` instance has a scheduled start time, the time at which the driver will schedule its corresponding `OperationHandler` instance for execution. However, if the driver is not able to schedule an `Operation` within some duration after the scheduled start time it will terminate the benchmark run. This duration is specified by `toleratedexecutiondelay`, in milliseconds. See [Importance of Adhering to the Workload Definition](Importance of Adhering to the Workload Definition) for a more thorough discussion
 * `timecompressionratio`: **double**. As covered in various sections (including [Introduction](Introduction)), the driver executes a stream of _operations_, and schedules those executions according to the scheduled start times of those operations. As will be made clear in [Importance of Adhering to the Workload Definition](Importance of Adhering to the Workload Definition), the generated load is not a function of the environment used to run the driver, nor is it controlled by the system under test. Therefore, to generate a more or less demanding workload from the same workload definition (same operation mix, same operation parameters, same ordering, etc.) the driver provides a mechanism for _compressing_/_stretching_ an operation stream such that the intervals between operations is increased or decreased, proportionately for the entire stream.
 For example, a value of 2.0 means the benchmark will run 2x slower/longer, 0.1 will run 10x faster/shorter, and 1.0 (default) will leave the benchmark unchanged.
-IMPORTANT: this compression ratio will also be applied to `gctdeltaduration` (see [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution)).
-* `gctdeltaduration`: **long** (milliseconds). Minimum duration that separates any two dependent operations in the workload. For example, if a workload definition guarantees that the minimum duration between any pair of dependent operations is 100ms, `gctdeltaduration` can be at most 100. This parameter is used by a number of runtime components, enabling the driver to schedule operations in parallel while maintaining their ordering constraints.
-IMPORTANT: The value set here assumes `timecompressionratio=1.0`.
-See [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution) and [Implementing a Workload](Implementing a Workload) for more details.
 * `peeridentifiers`: **string[]**. NOT USED AT PRESENT - reserved for distributed driver mode.
 Specifies the addresses of other driver processes.
 * `createvalidationparameters`: **(string,integer)**. Controls the generation of validation parameters for validating the correctness of database connector implementations. The parameter value is a 2-tuple, where the first entry specifies where to create the validation parameters file and the second specifies how many validation parameters to generate, e.g., `workloads/imaginary/basicworkload/validation_parameters.csv|1000`
@@ -60,16 +56,15 @@ See below for instructions (generated using `--help` parameter) regarding how to
 
 ``` console
 usage: java -cp core-VERSION.jar com.ldbc.driver.Client [-cvp <path|count>] [-db <classname>] [-del
-       <duration>] [-gctd <duration>] [-help] [-oc <count>] [-P <file1|file2>] [-p <key|value>] [-pids
-       <peerId1|peerId2>] [-rf <path>] [-s <seconds>] [-spinwait <duration>] [-stats] [-tc <count>] [-tcr
-       <ratio>] [-tu <unit>] [-vdb <path>] [-vw] [-w <classname>] [-wd <duration>]
+       <duration>] [-help] [-oc <count>] [-P <file1|file2>] [-p <key|value>] [-pids <peerId1|peerId2>] [-rf
+       <path>] [-s <seconds>] [-spinwait <duration>] [-stats] [-tc <count>] [-tcr <ratio>] [-tu <unit>] [-vdb
+       <path>] [-vw] [-w <classname>] [-wd <duration>]
    -cvp,--createvalidationparameters <path|count>     path to where validation parameters file should be
                                                       created, and size of validation set to create
    -db,--database <classname>                         classname of the DB to use (e.g.
                                                       com.ldbc.driver.workloads.simple.db.BasicDb)
    -del,--toleratedexecutiondelay <duration>          duration (ms) an operation handler may miss its
                                                       scheduled start time by
-   -gctd,--gctdeltaduration <duration>                safe duration (ms) between dependent operations
    -help                                              print usage instruction
    -oc,--operationcount <count>                       number of operations to execute
    -P <file1|file2>                                   load properties from file(s) - files will be loaded in
@@ -137,18 +132,8 @@ timeunit=MILLISECONDS
 
 # used to 'compress'/'stretch' durations between operation start times to increase/decrease benchmark load
 # e.g. 2.0 = run benchmark 2x slower, 0.1 = run benchmark 10x faster
-# IMPORTANT: also applied to gctdeltaduration, i.e., gctdeltaduration value will be compressed/stretched too
 # DOUBLE
 timecompressionratio=1.0
-
-# minimum duration that separates any two dependent operations in the workload
-# e.g. if minimum duration between any pair of dependent operations is 100ms, gctdeltaduration can be at most 100
-# IMPORTANT: the value set here assumes a timecompressionratio of '1.0'
-#            timecompressionratio will be applied to this configured value
-#            e.g. if config has gctdeltaduration=100 & timecompressionratio=2.0, driver will set gctdeltaduration to 200
-#            if you change timecompressionratio change gctdeltaduration proportionately
-# LONG (milliseconds)
-gctdeltaduration=1800000
 
 # size (i.e., duration) of execution window used by the WINDOWED scheduling mode
 # LONG (milliseconds)
