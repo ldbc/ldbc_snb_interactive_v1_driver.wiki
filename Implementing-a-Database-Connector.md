@@ -93,7 +93,7 @@ public class BasicDb extends Db {
 
     public static class ReadOperationHandler extends OperationHandler<ReadOperation> {
         @Override
-        public OperationResult executeOperation(ReadOperation operation) {
+        public OperationResultReport executeOperation(ReadOperation operation) {
             Map<String, Object> queryParams = new HashMap<>();
             queryParams.put("table", operation.getTable());
             queryParams.put("key", operation.getKey());
@@ -111,7 +111,7 @@ public class BasicDb extends Db {
 
     public static class UpdateOperationHandler extends OperationHandler<UpdateOperation> {
         @Override
-        public OperationResult executeOperation(UpdateOperation operation) {
+        public OperationResultReport executeOperation(UpdateOperation operation) {
             Map<String, Object> queryParams = new HashMap<>();
             queryParams.put("table", operation.getTable());
             queryParams.put("key", operation.getKey());
