@@ -3,7 +3,7 @@ Upon benchmark completion the driver will output results to the console and, if 
 Assume we run a benchmark from commandline as below:
 
 ``` console
-java -cp core.jar com.ldbc.driver.Client 
+java -cp jeeves.jar com.ldbc.driver.Client 
 -db com.mythical.BasicDb 
 -w com.workloads.imaginary.BasicWorkload
 -oc 1000
