@@ -7,7 +7,7 @@ Likely, as explained in [Implementing a Database Connector](Implementing a Datab
 The general patterns for configuring the driver from configuration files and commandline are detailed in [Driver configuration](Driver Configuration) already, but for a concrete example using the `com.ldbc.driver.workloads.simple.SimpleWorkload` workload that is shipped with the driver see below:
 
 ``` console
-java -cp target/core-0.2-SNAPSHOT.jar com.ldbc.driver.Client 
+java -cp target/jeeves-0.2-SNAPSHOT.jar com.ldbc.driver.Client 
 -db com.ldbc.driver.workloads.simple.db.BasicDb 
 -P workloads/simple/simpleworkload.properties 
 -P workloads/ldbc_driver_default.properties
