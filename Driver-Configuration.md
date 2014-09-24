@@ -55,7 +55,7 @@ Note, any parameter values set via commandline will have precedence over (overwr
 See below for instructions (generated using `--help` parameter) regarding how to set driver parameters from the commandline. 
 
 ``` console
-usage: java -cp core-VERSION.jar com.ldbc.driver.Client [-cvp <path|count>] [-db <classname>] [-del
+usage: java -cp jeeves-VERSION.jar com.ldbc.driver.Client [-cvp <path|count>] [-db <classname>] [-del
        <duration>] [-help] [-oc <count>] [-P <file1|file2>] [-p <key|value>] [-pids <peerId1|peerId2>] [-rf
        <path>] [-s <seconds>] [-spinwait <duration>] [-stats] [-tc <count>] [-tcr <ratio>] [-tu <unit>] [-vdb
        <path>] [-vw] [-w <classname>] [-wd <duration>]
