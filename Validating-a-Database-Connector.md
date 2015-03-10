@@ -65,3 +65,5 @@ Operation: ReadOperation{table="tableX", key="key1", fields=["fieldA","fieldB"]}
 Expected Result: 1
 Actual Result: 2
 ```
+
+[Validating the snb interactive workload](Validating SNB interactive workload)
