@@ -1,5 +1,5 @@
 ##Principles
-Assuming you have [implemented a database connection](Implementing a Database Connector), you can now implement a workload by:
+Assuming you have [implemented a database connection](Implementing a Database Connector), you can now implement the workload operations by:
 1. Providing operation handlers for all its operations. 
 2. Registering these handlers within the `onInit` method of the connector you implemented. 
 
