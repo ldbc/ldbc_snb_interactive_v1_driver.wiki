@@ -45,7 +45,7 @@ A prepared query statement is modified to include the given personId and friend 
 For update operations with no expected result, you can used the supplied static LdbcNoResult class as follows:
 
 ```java
-    reporter.report(0, LdbcNoResult.INSTANCE,operation);
+    resultReporter.report(0, LdbcNoResult.INSTANCE,operation);
 ```
 
 ##Reference Implementations
