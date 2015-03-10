@@ -28,16 +28,21 @@ public static class LdbcQuery1ToVirtuoso implements OperationHandler<LdbcQuery1,
                 ...
                 redacted
                 ...
-
-        	Statement stmt = conn.createStatement();
-		ResultSet result = stmt.executeQuery(queryString);
+                Statement stmt = conn.createStatement();
+                ResultSet result = stmt.executeQuery(queryString);
                 ...
                 redacted
                 ...
-
         	resultReporter.report(results_count, RESULT, operation);
         }
     }
 ```
 
 #Reference Implementations
+## Interactive Workload
+* [Neo4J](https://github.com/ldbc/ldbc_snb_implementations/tree/master/interactive/neo4j)
+* [Virtuoso](https://github.com/ldbc/ldbc_snb_implementations/tree/master/interactive/virtuoso/java/virtuoso/src/main/java/com/ldbc/driver/workloads/ldbc/snb/interactive/db)
+* [Titan](https://github.com/ldbc/ldbc_snb_implementations/tree/master/interactive/titan)
+## BI Workload
+* [HyperDB](https://github.com/ldbc/ldbc_snb_implementations/tree/master/bi/hyper/queries)
+* [Virtuoso](https://github.com/ldbc/ldbc_snb_implementations/tree/master/bi/virtuoso/queries/sql)
