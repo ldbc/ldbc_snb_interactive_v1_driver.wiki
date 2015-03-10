@@ -1,11 +1,13 @@
 ##Principles
 Assuming you have [implemented a database connection](Implementing a Database Connector), you can now implement the workload operations by:
+
 1. Providing operation handlers for all its operations. 
 2. Registering these handlers within the `onInit` method of the connector you implemented. 
 
 ###Creating an operation handler
 Operation handlers extend the `OperationHandler` class and should override its a single method `executeOperation`.
 An operation handler performs three tasks:
+
 1. Unpack operation parameters from the given operators. 
 2. Construct and perform a query / operational plan to enact the required operation given the supplied parameters.
 3. Reports the results of the operation (records for a read operation, status code for a write / update operation). 
