@@ -12,6 +12,7 @@ An operation handler performs three tasks:
 
 Consider the following simplified example extracted from a dummy implementation for the interactive workload supplied with the driver ([full source code here]()):
 
+```java
     public static class LdbcQuery1Handler implements OperationHandler<LdbcQuery1, DummyDbConnectionState> {
         @Override
         public void executeOperation(LdbcQuery1 operation, DummyDbConnectionState dbConnectionState, ResultReporter resultReporter) throws DbException {
@@ -19,5 +20,5 @@ Consider the following simplified example extracted from a dummy implementation 
             resultReporter.report(0, DummyLdbcSnbInteractiveOperationResultSets.read1Results(), operation);
         }
     }
-
+```
 #Reference Implementations
