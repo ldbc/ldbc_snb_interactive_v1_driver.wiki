@@ -42,7 +42,6 @@ A prepared query statement is modified to include the given personId and friend 
 
 ##Reference Implementations
 ### Interactive Workload
-* [Neo4J](https://github.com/ldbc/ldbc_snb_implementations/tree/master/interactive/neo4j)
 * [Virtuoso](https://github.com/ldbc/ldbc_snb_implementations/tree/master/interactive/virtuoso/java/virtuoso/src/main/java/com/ldbc/driver/workloads/ldbc/snb/interactive/db)
 * [Titan](https://github.com/ldbc/ldbc_snb_implementations/tree/master/interactive/titan)
 
