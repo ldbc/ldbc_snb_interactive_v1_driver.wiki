@@ -150,6 +150,8 @@ Finally, `ReadOperationHandler` returns the result, which is an `Integer` (remem
 
 Note, `resultCode` is an optional parameter. Its sole purpose to be used as a debugging aid. See the [Reading Benchmark Results](Reading Benchmark Results) section for more details.            
 
+For details, see [Implementing Workload Operations](Implementing Workload Operations)
+
 ##### Db
 When extending `Db` three methods must be implemented: `onInit(Map<String, String> properties)`, `onCleanup()`, and `DbConnectionState getConnectionState()`.
 
