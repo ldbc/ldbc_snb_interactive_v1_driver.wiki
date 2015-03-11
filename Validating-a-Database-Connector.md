@@ -66,4 +66,4 @@ Expected Result: 1
 Actual Result: 2
 ```
 
-[Validating the snb interactive workload](Validating SNB interactive workload)
+[Validating the snb interactive workload](https://github.com/ldbc-dev/ldbc_snb_interactive_validation)
