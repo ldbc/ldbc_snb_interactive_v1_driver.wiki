@@ -66,4 +66,5 @@ Expected Result: 1
 Actual Result: 2
 ```
 
+Note that the validation parameters override any specific query enablement and operation count parameters set in other property files. See [this issue](https://github.com/ldbc/ldbc_driver/issues/50) for details. 
 [Validating the snb interactive workload](https://github.com/ldbc-dev/ldbc_snb_interactive_validation)
