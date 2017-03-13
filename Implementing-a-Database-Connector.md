@@ -142,7 +142,7 @@ The generic type parameter from the class definition (`ReadOperationHandler exte
 Looking more closely, the `executeOperation(ReadOperation operation)` method breaks down as follows.
 First, the parameters are extracted from the `ReadOperation` instance and repackaged into the format expected by the system under test, in this case a `Map`.
 
-Next, the vendor-specific database connection `client` (more details below) is retrieved via the 'OperationHandler.dbConnectionState()' method (which in turn calls `Db.dbConnectionState()`). 
+Next, the vendor-specific database connection `client` (more details below) is retrieved via the `OperationHandler.dbConnectionState()` method (which in turn calls `Db.dbConnectionState()`). 
 This is the recommended way of accessing shared state from within the `executeOperation()` method.
 Then using `client` the operation is processed (e.g., by sending a query to a remote database server) and a result obtained (`Object result = client.execute(queryString, queryParams)`).
 
