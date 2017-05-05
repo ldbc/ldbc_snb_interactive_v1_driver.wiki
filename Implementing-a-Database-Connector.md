@@ -148,9 +148,9 @@ Then using `client` the operation is processed (e.g., by sending a query to a re
 
 Finally, `ReadOperationHandler` returns the result, which is an `Integer` (remember, `ReadOperation extends Operation<Integer>`). This is done via a convenience method provided by `Operation`, `Operation.buildResult(int resultCode, RESULT_TYPE result)`. 
 
-Note, `resultCode` is an optional parameter. Its sole purpose to be used as a debugging aid. See the [Reading Benchmark Results](Reading Benchmark Results) section for more details.            
+Note, `resultCode` is an optional parameter. Its sole purpose to be used as a debugging aid. See the [[Reading benchmark results]] section for more details.            
 
-For details, see [Implementing Workload Operations](Implementing Workload Operations)
+For details, see [[Implementing workload operations]]
 
 ##### Db
 When extending `Db` three methods must be implemented: `onInit(Map<String, String> properties)`, `onCleanup()`, and `DbConnectionState getConnectionState()`.
@@ -158,7 +158,7 @@ When extending `Db` three methods must be implemented: `onInit(Map<String, Strin
 We'll leave `getConnectionState()` for now, as it's covered in the next section.
 
 `onInit()` is called before the benchmark is run and has three purposes.
-First, it is how configuration parameters are passed into `Db` implementations (see [Driver configuration](Driver Configuration) section for more details).
+First, it is how configuration parameters are passed into `Db` implementations (see [[Driver configuration]] section for more details).
 Second, any initializations (e.g., of a connection pool) should be done here.
 Third, all `OperationHandler` implementations must be registered here using `registerOperationHandler()` method, e.g., `registerOperationHandler(ReadOperation.class, ReadOperationHandler.class)`.
 Internally, `Db` maintains a mapping from `Operation` types to `OperationHandler` types and uses this to instantiate the correct `OperationHandler` instances at runtime, when the driver requests them.
