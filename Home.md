@@ -1,25 +1,26 @@
 ### Introduction
+
 The driver is a load testing tool, it generates a workload, executes that workload against a database, measures database performance and (optionally) validates its correctness, then reports the benchmark results upon completion.
 
 To learn more about the driver, refer to the following sections:
 
 ### Concepts
-* [Importance of Adhering to the Workload Definition](Importance of Adhering to the Workload Definition) **[TODO: first draft]**
-* [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution)
+* [[Importance of Adhering to the Workload Definition]] **[TODO: first draft]**
+* [[Maintaining Ordering Guarantees During Parallel Execution]]
 
 ### Practical
 
-##### Basics
+#### Basics
 
-* [Introduction](Introduction)
-* [Implementing a database connector for an existing workload](Implementing a Database Connector)
-* [Validating the correctness of a database connector implementation](Validating a Database Connector)
-* [Driver configuration](Driver Configuration)
-* [Running a benchmark](Running a Benchmark)
-* [Making sense of the benchmark results report](Reading Benchmark Results)
-* [Troubleshooting & FAQ](Troubleshooting) **[TODO: first draft]**
+* [[Introduction]]
+* [[Implementing a database connector]]
+* [[Validating a database connector]]
+* [[Driver configuration]]
+* [[Running a benchmark]]
+* [[Making sense of the benchmark results report]]
+* [[Troubleshooting & FAQ]]
 
-##### Advanced
+#### Advanced
 
-* [Defining a new workload](Implementing a Workload) **[TODO: first draft]**
-* [Creating validation parameters for a workload definition](Creating Validation Parameters) **[TODO: first draft]**
+* [[Implementing a Workload]] **[TODO: first draft]**
+* [[Creating Validation Parameters]] **[TODO: first draft]**
