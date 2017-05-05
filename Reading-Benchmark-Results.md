@@ -34,10 +34,10 @@ For every operation type three metric types are reported: _Run Time, _Start Time
 
 **Run Time** is a report of the latency that each operation type took to execute. The statistics reported are: mean, minimum, maximum, and various percentiles.
 
-**Execution Latency** is a measure of how close to scheduled start time the operations of this type were executed. See [Introduction](Introduction) and [Importance of Adhering to the Workload Definition](Importance of Adhering to the Workload Definition) for more information.
+**Execution Latency** is a measure of how close to scheduled start time the operations of this type were executed. See [[Introduction]] and [[Importance of adhering to the workload definition]] for more information.
 This is not an indicator of database performance, but can be useful when configuring and provisioning the benchmarking environment.
 
-**Result Code** refers to the integer result code component of the result returned by `OperationHandler` instances, i.e., the `int resultCode` from `Operation.buildResult(int resultCode, RESULT_TYPE result)` (see [Implementing a Database Connector](Implementing a Database Connector)).
+**Result Code** refers to the integer result code component of the result returned by `OperationHandler` instances, i.e., the `int resultCode` from `Operation.buildResult(int resultCode, RESULT_TYPE result)` (see [[Implementing a database connector]]).
 The reported result is a count of the number of times each `resultCode` was returned.
 This is not an indicator of database performance, nor is `resultCode` used during database validation. It is simply there as a development/debugging aid, e.g., for returning: error codes, number of rows returned by given operation types, etc.
 
