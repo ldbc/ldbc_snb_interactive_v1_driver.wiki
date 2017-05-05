@@ -25,7 +25,7 @@ Rational for designing the driver to behave in this manner is that a workload de
 * Via the _Workload_ and _Configuration_ components, the driver allows for constraints regarding the ordering between dependent operations to be defined. 
 The runtime component must then be capable of executing that workload in parallel, while ensuring that those configured ordering constraints are maintained.
 
-As this is a complex component the description of it is largely out of scope here, but a more detailed discussion of its design can be found in [[Maintaining Ordering Guarantees During Parallel Execution]]
+As this is a complex component the description of it is largely out of scope here, but a more detailed discussion of its design can be found in [[Maintaining ordering guarantees during parallel execution]]
 
 ### Workload
 When the driver runs it generates a workload: a stream of _operations_ (`Operation` instances) to be executed against some system.
