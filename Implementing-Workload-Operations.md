@@ -1,10 +1,11 @@
-##Principles
-Assuming you have [implemented a database connection](Implementing a Database Connector), you can now implement the workload operations by:
+### Principles
+
+Assuming you have [implemented a database connection](Implementing-a-Database-Connector), you can now implement the workload operations by:
 
 1. Providing operation handlers for all its operations. 
 2. Registering these handlers within the `onInit` method of the connector you implemented. 
 
-###Creating an operation handler
+### Creating an operation handler
 Operation handlers extend the `OperationHandler` class and should override its a single method `executeOperation`.
 An operation handler performs three tasks:
 
@@ -48,11 +49,14 @@ For update operations with no expected result, you can used the supplied static 
     resultReporter.report(0, LdbcNoResult.INSTANCE,operation);
 ```
 
-##Reference Implementations
+## Reference Implementations
+
 ### Interactive Workload
+
 * [Virtuoso](https://github.com/ldbc/ldbc_snb_implementations/tree/master/interactive/virtuoso/java/virtuoso/src/main/java/com/ldbc/driver/workloads/ldbc/snb/interactive/db)
 * [Titan](https://github.com/ldbc/ldbc_snb_implementations/tree/master/interactive/titan)
 
 ### BI Workload
+
 * [HyperDB](https://github.com/ldbc/ldbc_snb_implementations/tree/master/bi/hyper/queries)
 * [Virtuoso](https://github.com/ldbc/ldbc_snb_implementations/tree/master/bi/virtuoso/queries/sql)
