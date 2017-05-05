@@ -18,9 +18,9 @@ To learn more about the driver, refer to the following sections:
 * [[Driver configuration]]
 * [[Running a benchmark]]
 * [[Making sense of the benchmark results report]]
-* [[Troubleshooting & FAQ]]
+* [[Troubleshooting]]
 
 #### Advanced
 
-* [[Implementing a Workload]] **[TODO: first draft]**
+* [[Implementing Workload Operations]] **[TODO: first draft]**
 * [[Creating Validation Parameters]] **[TODO: first draft]**
