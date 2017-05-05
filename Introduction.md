@@ -3,7 +3,7 @@ It takes as input a workload definition, a database connector, and a set of conf
 It then generates a workload (i.e., stream of operations) in conformance with the workload definition, and executes those operations against some system using the provided database connector.
 During execution the driver continuously measures performance metrics, then upon completion it generates a report of those metrics.
 
-It is capable of generating parallel workloads (e.g. concurrent reads and writes), while respecting the configured operation mix and ensuring that ordering between dependent operations is maintained (for more details see [[Maintaining ordering guarantees during parallel execution]] and [[Implementing a workload]]).
+It is capable of generating parallel workloads (e.g. concurrent reads and writes), while respecting the configured operation mix and ensuring that ordering between dependent operations is maintained (for more details see [[Maintaining ordering guarantees during parallel execution]] and [[Implementing workload operations]]).
 
 The various components that make up the driver are: Configuration, Runtime, Workload, Database Connector, Metrics Collector, and Reporting. These are summarized below:
 
