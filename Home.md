@@ -22,5 +22,5 @@ To learn more about the driver, refer to the following sections:
 
 #### Advanced
 
-* [[Implementing Workload Operations]] **[TODO: first draft]**
-* [[Creating Validation Parameters]] **[TODO: first draft]**
+* [[Implementing workload operations]] **[TODO: first draft]**
+* [[Creating validation parameters]] **[TODO: first draft]**
