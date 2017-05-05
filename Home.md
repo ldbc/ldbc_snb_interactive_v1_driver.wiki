@@ -5,8 +5,8 @@ The driver is a load testing tool, it generates a workload, executes that worklo
 To learn more about the driver, refer to the following sections:
 
 ### Concepts
-* [[Importance of Adhering to the Workload Definition]] **[TODO: first draft]**
-* [[Maintaining Ordering Guarantees During Parallel Execution]]
+* [[Importance of adhering to the workload definition]] **[TODO: first draft]**
+* [[Maintaining ordering guarantees during parallel execution]]
 
 ### Practical
 
