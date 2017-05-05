@@ -13,7 +13,7 @@ The general process is as follows:
 2. Load validation dataset into database under test
 3. Run validation operation set against database, using database connector
 
-This is explained in a little more detail below, using the example database and workload that were introduced in [Implementing a Database Connector](Implementing a Database Connector).
+This is explained in a little more detail below, using the example database and workload that were introduced in [[Implementing a database connector]].
 
 ### Imaginary Example
 
@@ -37,7 +37,7 @@ And the following content:
 ...
 ```
 
-Finally, to validate our database connector (`BasicDb`) we run the driver with the `-vdb/--validatedatabase` parameter (see [Driver Configuration](Driver Configuration) for more details), as follows:
+Finally, to validate our database connector (`BasicDb`) we run the driver with the `-vdb/--validatedatabase` parameter (see [[Driver configuration]] for more details), as follows:
 
 ``` console
 java -cp target/core-0.2-SNAPSHOT.jar com.ldbc.driver.Client 
