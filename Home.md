@@ -17,7 +17,7 @@ To learn more about the driver, refer to the following sections:
 * [[Validating a database connector]]
 * [[Driver configuration]]
 * [[Running a benchmark]]
-* [[Making sense of the benchmark results report]]
+* [[Reading benchmark results]]
 * [[Troubleshooting]]
 
 #### Advanced
