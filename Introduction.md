@@ -3,14 +3,14 @@ It takes as input a workload definition, a database connector, and a set of conf
 It then generates a workload (i.e., stream of operations) in conformance with the workload definition, and executes those operations against some system using the provided database connector.
 During execution the driver continuously measures performance metrics, then upon completion it generates a report of those metrics.
 
-It is capable of generating parallel workloads (e.g. concurrent reads and writes), while respecting the configured operation mix and ensuring that ordering between dependent operations is maintained (for more details see [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution) and [Implementing a Workload](Implementing a Workload)).
+It is capable of generating parallel workloads (e.g. concurrent reads and writes), while respecting the configured operation mix and ensuring that ordering between dependent operations is maintained (for more details see [[Maintaining ordering guarantees during parallel execution]] and [[Implementing a workload]]).
 
 The various components that make up the driver are: Configuration, Runtime, Workload, Database Connector, Metrics Collector, and Reporting. These are summarized below:
 
 ### Configuration
 To provide a convenient means of customizing its behavior, the driver has many configuration parameters.
 In addition, it has mechanisms that allow configuration parameters to be passed to implementations of its internal, pluggable components, e.g., `Workload` and `Db`.
-For more information refer to [Driver Configuration](Driver Configuration), [Implementing a Database Connector](Implementing a Database Connector), and [Implementing a Workload](Implementing a Workload).
+For more information refer to [[Driver configuration]], [[Implementing a database connector]], and [[Implementing workload operations]].
 
 ### Runtime
 The runtime, responsible for generating the actual load, is the most complex component.
@@ -25,17 +25,16 @@ Rational for designing the driver to behave in this manner is that a workload de
 * Via the _Workload_ and _Configuration_ components, the driver allows for constraints regarding the ordering between dependent operations to be defined. 
 The runtime component must then be capable of executing that workload in parallel, while ensuring that those configured ordering constraints are maintained.
 
-As this is a complex component the description of it is largely out of scope here, but a more detailed discussion of its design can be found in
-[Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution).
+As this is a complex component the description of it is largely out of scope here, but a more detailed discussion of its design can be found in [[Maintaining Ordering Guarantees During Parallel Execution]]
 
 ### Workload
 When the driver runs it generates a workload: a stream of _operations_ (`Operation` instances) to be executed against some system.
-The contents of that operation stream is defined by a workload definition, which can be created by extending the `Workload` class (for more details see [Implementing a Workload](Implementing a Workload)).
+The contents of that operation stream is defined by a workload definition, which can be created by extending the `Workload` class (for more details see [[Implementing workload operations]].
 
 Every `Operation` in the generated stream has the following attributes: 
 * **Type**: Used to group semantically equivalent operations. Example operation types would be _RetrieveUserProfile_, _RetrieveFriendsOfFriendsOfUser_, and _CreateNewUserProfile_.
 * **Classification**: Defines the way an operation must be scheduled/executed. 
-This is out of scope here, refer to [Implementing a Workload](Implementing a Workload) and [Maintaining Ordering Guarantees During Parallel Execution](Maintaining Ordering Guarantees During Parallel Execution) for more details.
+This is out of scope here, refer to [[Implementing workload operations]] and [[Maintaining ordering guarantees during parallel execution]] for more details.
 * **Parameters**: Operations may be of the same semantic nature, yet still different.
 For example, the _RetrieveUserProfile_ operation may have one parameter named _userId_, and two instances of _RetrieveUserProfile_ may have different values for _userId_, i.e., they refer to the profile of a different user.
 * **Scheduled Start Time**: The wall clock time when an operation is due to be executed, i.e., when it is passed to the database connector. Explicitly assigning start times to operations is one of the techniques used by the driver that enable it to generate repeatable workloads.
@@ -43,7 +42,7 @@ For example, the _RetrieveUserProfile_ operation may have one parameter named _u
 
 Finally, a workload definition must result in a deterministic workload. That is, given the same workload definition the driver will generate the same stream of operations.
 
-The driver ships with a number of workload definitions. At present it ships with one official LDBC workload (`LdbcSnbInteractiveWorkload`) and one example workload definition (`SimpleWorkload`) - more are in development. In addition, the driver includes a library of tools to assist and encourage others to define their own workloads (see [Implementing a Workload](Implementing a Workload) for more on this).
+The driver ships with a number of workload definitions. At present it ships with one official LDBC workload (`LdbcSnbInteractiveWorkload`) and one example workload definition (`SimpleWorkload`) - more are in development. In addition, the driver includes a library of tools to assist and encourage others to define their own workloads (see [Implementing workload operations] for more on this).
 
 ### Database Connector
 To execute the generated load against a real database management system the driver must be provided with a database connector.
@@ -51,7 +50,7 @@ The driver ships with a number of base classes, which must be extended and then 
 These three classes are used to communicate with the system under test.
 
 The driver must be provided with one `Db` implementation, one `OperationHandler` implementation per `Operation` type generated by the `Workload`, and (optionally) one `DbConnectionState` implementation.
-See [Implementing a Database Connector](Implementing a Database Connector) for a tutorial and further explanation.
+See [[Implementing a database connector]] for a tutorial and further explanation.
 
 During execution the driver retrieves an `OperationHandler` instance, from the provided `Db`, for every `Operation` instance generated by the `Workload`, it then invokes the `OperationHandler.executeOperation(Operation)` method and records results and performance metrics.
 
@@ -64,4 +63,4 @@ Finally, the `DbConnectionState` provides the mechanism for the driver to give `
 
 ### Metrics Collecting & Reporting
 A number of components work together to measure performance data, collect the measurements, calculate metrics and, finally, generate and export those metrics as a report upon benchmark completion.
-For more information regarding the metrics that are measured and they can be read from the generated report see [Reading Benchmark Results](Reading Benchmark Results).
+For more information regarding the metrics that are measured and they can be read from the generated report see [[Reading benchmark results]].
