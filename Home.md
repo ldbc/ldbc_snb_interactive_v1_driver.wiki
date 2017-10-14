@@ -14,7 +14,6 @@ To learn more about the driver, refer to the following sections:
 * [[Driver configuration]]
 * [[Running a benchmark]]
 * [[Reading benchmark results]]
-* [[Troubleshooting]]
 
 #### Advanced
 
