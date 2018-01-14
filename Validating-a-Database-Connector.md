@@ -2,7 +2,7 @@ After a database connector (i.e., implementations of `Db`, `OperationHandler`, `
 
 It is the responsibility of the workload developer to also provide a _validation dataset_ and _validation operation set_, which others can then use to test their database connector implementations.
 
-Logically, the _validation operation set_ is a stream of _operation-result_ pairs, and in practice it could be realized with a _something-separated file_ (e.g. `validation_parameters.csv`):
+Logically, the _validation operation set_ is a stream of _operation-result_ pairs, and in practice it could be realized with a _pipe-separated file_ (e.g. `validation_parameters.csv`):
 
 ```
 serializedOperation|serializedOperationResult
