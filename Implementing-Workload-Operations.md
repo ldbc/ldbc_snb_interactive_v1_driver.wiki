@@ -51,6 +51,8 @@ For update operations with no expected result, you can used the supplied static 
 
 ## Reference Implementations
 
+Visit the https://github.com/ldbc/ldbc_snb_implementations/ repository for reference implementations.
+
 ### Interactive Workload
 
 * [Virtuoso](https://github.com/ldbc/ldbc_snb_implementations/tree/master/interactive/virtuoso/java/virtuoso/src/main/java/com/ldbc/driver/workloads/ldbc/snb/interactive/db)
