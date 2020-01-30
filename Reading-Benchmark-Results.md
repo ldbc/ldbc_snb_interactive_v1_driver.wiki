@@ -30,7 +30,7 @@ Per operation type metrics drill deeper into how the system under test performed
 
 ### Per Operation Type Metrics
 
-For every operation type three metric types are reported: _Run Time, _Start Time Delay_, and _Result Code_.
+For every operation type three metric types are reported: _Run Time_, _Start Time Delay_, and _Result Code_.
 
 **Run Time** is a report of the latency that each operation type took to execute. The statistics reported are: mean, minimum, maximum, and various percentiles.
 
